@@ -5,7 +5,7 @@ from sentence_transformers import SentenceTransformer
 
 class FaissRetriever:
     def __init__(self, index_path: str, articles: list, embedding_model_name: str):
-        self.index = faiss.read_index(index_path)
+        self.index = faiss.read_index(str(index_path))
         self.articles = articles
         self.embedding_model = SentenceTransformer(embedding_model_name)
 

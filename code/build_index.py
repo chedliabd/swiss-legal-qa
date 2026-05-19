@@ -1,94 +1,149 @@
 from bs4 import BeautifulSoup
 import json
 import os
+from pathlib import Path
+
 import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
-XML_PATH = "RS-220-01012026-FR.xml"
-ARTICLES_PATH = "legal_rag/data/sr220_articles_fr.json"
-INDEX_PATH = "legal_rag/indexes/sr220_fr_bge_m3.index"
-EMBEDDINGS_PATH = "legal_rag/embeddings/sr220_fr_bge_m3.npy"
 
-os.makedirs("legal_rag/data", exist_ok=True)
-os.makedirs("legal_rag/indexes", exist_ok=True)
-os.makedirs("legal_rag/embeddings", exist_ok=True)
+def find_code_dir() -> Path:
+    """Find the code directory whether this file is run directly or via exec()."""
+    candidates = []
+    if "__file__" in globals():
+        candidates.append(Path(__file__).resolve().parent)
 
-with open(XML_PATH, "r", encoding="utf-8") as f:
-    soup = BeautifulSoup(f, "xml")
+    cwd = Path.cwd().resolve()
+    candidates.extend([cwd, cwd / "code"])
 
-xml_articles = soup.find_all("article")
-parsed_articles = []
+    for candidate in candidates:
+        if (candidate / "build_index.py").exists() and (candidate / "articles").is_dir():
+            return candidate
 
-for article in xml_articles:
-    article_id = article.get("eId")
+    for candidate in candidates:
+        if (candidate / "articles").is_dir():
+            return candidate
 
-    article_num_tag = article.find("num", recursive=False)
-    article_num = article_num_tag.get_text(" ", strip=True) if article_num_tag else None
+    return candidates[0]
 
-    citation = f"CO {article_num}" if article_num else None
 
-    paragraphs = []
+CODE_DIR = find_code_dir()
+PROJECT_ROOT = CODE_DIR.parent if CODE_DIR.name == "code" else CODE_DIR
+ARTICLES_DIR = CODE_DIR / "articles"
+LEGAL_RAG_DIR = PROJECT_ROOT / "legal_rag"
+DATA_DIR = LEGAL_RAG_DIR / "data"
+INDEX_DIR = LEGAL_RAG_DIR / "indexes"
+EMBEDDINGS_DIR = LEGAL_RAG_DIR / "embeddings"
 
-    for para in article.find_all("paragraph", recursive=False):
-        para_num_tag = para.find("num", recursive=False)
-        para_num = para_num_tag.get_text(" ", strip=True) if para_num_tag else None
-
-        text = para.get_text(" ", strip=True)
-
-        if para_num and text.startswith(para_num):
-            text = text[len(para_num):].strip()
-
-        paragraphs.append({
-            "paragraph_num": para_num,
-            "text": text
-        })
-
-    full_text = "\n".join(
-        f"{p['paragraph_num']} {p['text']}" if p["paragraph_num"] else p["text"]
-        for p in paragraphs
-    )
-
-    retrieval_text = f"Code des obligations suisse. {citation}. {full_text}"
-
-    parsed_articles.append({
-        "article_id": article_id,
-        "article_num": article_num,
-        "citation": citation,
-        "language": "fr",
-        "source": "SR220",
-        "text": full_text,
-        "retrieval_text": retrieval_text,
-        "paragraphs": paragraphs
-    })
-
-with open(ARTICLES_PATH, "w", encoding="utf-8") as f:
-    json.dump(parsed_articles, f, ensure_ascii=False, indent=2)
-
-print(f"Saved {len(parsed_articles)} articles.")
-
-texts = [
-    article.get("retrieval_text", article["text"])
-    for article in parsed_articles
+LANGUAGES = [
+    ("fr", ARTICLES_DIR / "RS-220-01012026-FR.xml", "Code des obligations suisse"),
+    ("de", ARTICLES_DIR / "RS-220-01012026-DE.xml", "Schweizerisches Obligationenrecht"),
+    ("it", ARTICLES_DIR / "RS-220-01012026-IT.xml", "Codice delle obbligazioni svizzero"),
 ]
 
+os.makedirs(DATA_DIR, exist_ok=True)
+os.makedirs(INDEX_DIR, exist_ok=True)
+os.makedirs(EMBEDDINGS_DIR, exist_ok=True)
+
+print(f"Code directory: {CODE_DIR}")
+print(f"Output directory: {LEGAL_RAG_DIR}")
+
+print("Loading embedding model...")
 embedding_model = SentenceTransformer("BAAI/bge-m3")
+dim = embedding_model.get_embedding_dimension()
 
-embeddings = embedding_model.encode(
-    texts,
-    batch_size=16,
-    show_progress_bar=True,
-    normalize_embeddings=True
-)
+merged_index = faiss.IndexFlatIP(dim)
+all_articles = []
 
-embeddings = np.array(embeddings).astype("float32")
+for lang, xml_path, law_name in LANGUAGES:
+    if not xml_path.exists():
+        print(f"[{lang.upper()}] WARNING: {xml_path} not found - skipping.")
+        continue
 
-dimension = embeddings.shape[1]
-index = faiss.IndexFlatIP(dimension)
-index.add(embeddings)
+    print(f"\n[{lang.upper()}] Parsing {xml_path} ...")
+    with open(xml_path, "r", encoding="utf-8") as f:
+        soup = BeautifulSoup(f, "xml")
 
-faiss.write_index(index, INDEX_PATH)
-np.save(EMBEDDINGS_PATH, embeddings)
+    xml_articles = soup.find_all("article")
+    parsed_articles = []
 
-print("Indexed articles:", index.ntotal)
-print("Saved FAISS index, embeddings, and article metadata.")
+    for article in xml_articles:
+        article_id = article.get("eId")
+        article_num_tag = article.find("num", recursive=False)
+        article_num = article_num_tag.get_text(" ", strip=True) if article_num_tag else None
+        citation = f"CO {article_num}" if article_num else None
+
+        paragraphs = []
+        for para in article.find_all("paragraph", recursive=False):
+            para_num_tag = para.find("num", recursive=False)
+            para_num = para_num_tag.get_text(" ", strip=True) if para_num_tag else None
+            text = para.get_text(" ", strip=True)
+            if para_num and text.startswith(para_num):
+                text = text[len(para_num):].strip()
+            paragraphs.append({"paragraph_num": para_num, "text": text})
+
+        full_text = "\n".join(
+            f"{p['paragraph_num']} {p['text']}" if p["paragraph_num"] else p["text"]
+            for p in paragraphs
+        )
+        retrieval_text = f"{law_name}. {citation}. {full_text}"
+
+        parsed_articles.append(
+            {
+                "article_id": article_id,
+                "article_num": article_num,
+                "citation": citation,
+                "language": lang,
+                "source": "SR220",
+                "text": full_text,
+                "retrieval_text": retrieval_text,
+                "paragraphs": paragraphs,
+            }
+        )
+
+    print(f"[{lang.upper()}] Parsed {len(parsed_articles)} articles.")
+
+    articles_path = DATA_DIR / f"sr220_articles_{lang}.json"
+    with open(articles_path, "w", encoding="utf-8") as f:
+        json.dump(parsed_articles, f, ensure_ascii=False, indent=2)
+    print(f"[{lang.upper()}] Saved -> {articles_path}")
+
+    texts = [a["retrieval_text"] for a in parsed_articles]
+    print(f"[{lang.upper()}] Embedding {len(texts)} articles...")
+    embeddings = embedding_model.encode(
+        texts,
+        batch_size=16,
+        show_progress_bar=True,
+        normalize_embeddings=True,
+    ).astype("float32")
+
+    emb_path = EMBEDDINGS_DIR / f"sr220_{lang}_bge_m3.npy"
+    np.save(emb_path, embeddings)
+
+    lang_index = faiss.IndexFlatIP(dim)
+    lang_index.add(embeddings)
+    lang_index_path = INDEX_DIR / f"sr220_{lang}_bge_m3.index"
+    faiss.write_index(lang_index, str(lang_index_path))
+    print(f"[{lang.upper()}] Per-language index saved -> {lang_index_path}")
+
+    merged_index.add(embeddings)
+    all_articles.extend(parsed_articles)
+
+    print(f"[{lang.upper()}] Done. Merged index now has {merged_index.ntotal} vectors.")
+
+MERGED_INDEX_PATH = INDEX_DIR / "sr220_all_langs_bge_m3.index"
+MERGED_ARTICLES_PATH = DATA_DIR / "sr220_articles_all_langs.json"
+
+faiss.write_index(merged_index, str(MERGED_INDEX_PATH))
+with open(MERGED_ARTICLES_PATH, "w", encoding="utf-8") as f:
+    json.dump(all_articles, f, ensure_ascii=False, indent=2)
+
+print("\nAll done!")
+print(f"   Total vectors in merged index : {merged_index.ntotal}")
+print(f"   Total articles in metadata    : {len(all_articles)}")
+print(f"   Merged index saved  -> {MERGED_INDEX_PATH}")
+print(f"   All articles saved  -> {MERGED_ARTICLES_PATH}")
+print("\n   Per-language indexes:")
+for lang, _, _ in LANGUAGES:
+    print(f"   -> {INDEX_DIR / f'sr220_{lang}_bge_m3.index'}")
