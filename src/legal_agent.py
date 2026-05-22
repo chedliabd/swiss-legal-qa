@@ -1,11 +1,11 @@
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional, Union
 
-from generator import ApertusGenerator
-from config import GENERATION_MODEL
-from legal_prompts import get_system_prompt
-from legal_tools import LegalRAGTool
-from rag_pipeline import detect_lang_code, lang_code_to_name
+from .generator import ApertusGenerator
+from .config import GENERATION_MODEL
+from .legal_prompts import get_system_prompt
+from .legal_tools import LegalRAGTool
+from .rag_pipeline import detect_lang_code, lang_code_to_name
 
 
 MessageInput = Union[str, List[dict]]

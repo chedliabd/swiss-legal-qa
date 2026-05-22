@@ -1,6 +1,6 @@
 from typing import Optional
 
-from rag_pipeline import LegalRAG
+from .rag_pipeline import LegalRAG
 
 
 _RAG_INSTANCE: Optional[LegalRAG] = None

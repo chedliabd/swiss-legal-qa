@@ -8,29 +8,23 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 
 
-def find_code_dir() -> Path:
-    """Find the code directory whether this file is run directly or via exec()."""
-    candidates = []
+def find_project_root() -> Path:
+    """Find project root whether this file is run directly or via exec()."""
     if "__file__" in globals():
-        candidates.append(Path(__file__).resolve().parent)
+        p = Path(__file__).resolve().parent
+        if p.name == "src":
+            return p.parent
 
     cwd = Path.cwd().resolve()
-    candidates.extend([cwd, cwd / "code"])
-
-    for candidate in candidates:
-        if (candidate / "build_index.py").exists() and (candidate / "articles").is_dir():
-            return candidate
-
-    for candidate in candidates:
-        if (candidate / "articles").is_dir():
-            return candidate
-
-    return candidates[0]
+    if (cwd / "src").is_dir() and (cwd / "data").is_dir():
+        return cwd
+    if cwd.name == "src":
+        return cwd.parent
+    return cwd
 
 
-CODE_DIR = find_code_dir()
-PROJECT_ROOT = CODE_DIR.parent if CODE_DIR.name == "code" else CODE_DIR
-ARTICLES_DIR = CODE_DIR / "articles"
+PROJECT_ROOT = find_project_root()
+ARTICLES_DIR = PROJECT_ROOT / "data" / "raw" / "articles"
 LEGAL_RAG_DIR = PROJECT_ROOT / "legal_rag"
 DATA_DIR = LEGAL_RAG_DIR / "data"
 INDEX_DIR = LEGAL_RAG_DIR / "indexes"
@@ -46,8 +40,9 @@ os.makedirs(DATA_DIR, exist_ok=True)
 os.makedirs(INDEX_DIR, exist_ok=True)
 os.makedirs(EMBEDDINGS_DIR, exist_ok=True)
 
-print(f"Code directory: {CODE_DIR}")
-print(f"Output directory: {LEGAL_RAG_DIR}")
+print(f"Project root:  {PROJECT_ROOT}")
+print(f"Articles dir:  {ARTICLES_DIR}")
+print(f"Output dir:    {LEGAL_RAG_DIR}")
 
 print("Loading embedding model...")
 embedding_model = SentenceTransformer("BAAI/bge-m3")

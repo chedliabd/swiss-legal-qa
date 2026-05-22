@@ -1,14 +1,14 @@
 from langdetect import detect
 
-from config import (
+from .config import (
     DATA_DIR,
     EMBEDDING_MODEL,
     GENERATION_MODEL,
     INDEX_DIR,
 )
-from data_loader import load_articles
-from retriever import FaissRetriever
-from generator import ApertusGenerator
+from .data_loader import load_articles
+from .retriever import FaissRetriever
+from .generator import ApertusGenerator
 
 
 # ── Language detection ─────────────────────────────────────────────────────────
