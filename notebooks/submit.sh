@@ -104,6 +104,13 @@ runai submit \
   --command -- /bin/bash -lc "\
     mkdir -p /scratch/hf_cache /scratch/wandb && \
     ln -sf \"\$(command -v python3)\" /usr/local/bin/python && \
+    pip install -q langdetect lxml ragas 2>/dev/null || true && \
+    REPO_DIR=/scratch/open-project-m2-nightcall && \
+    if [ ! -d \"\${REPO_DIR}\" ]; then \
+      git clone https://github.com/CS-552/open-project-m2-nightcall.git \"\${REPO_DIR}\"; \
+    else \
+      git -C \"\${REPO_DIR}\" pull --ff-only || true; \
+    fi && \
     cd /scratch && \
     jupyter lab \
       --ip=0.0.0.0 --port=8888 --no-browser --allow-root \
