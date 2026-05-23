@@ -9,17 +9,31 @@ from sentence_transformers import SentenceTransformer
 
 
 def find_project_root() -> Path:
-    """Find project root whether this file is run directly or via exec()."""
+    """Find project root whether run from repo root, src/, or notebooks/."""
     if "__file__" in globals():
         p = Path(__file__).resolve().parent
         if p.name == "src":
             return p.parent
 
     cwd = Path.cwd().resolve()
+
+    # Run from repo root
     if (cwd / "src").is_dir() and (cwd / "data").is_dir():
         return cwd
-    if cwd.name == "src":
+
+    # Run from src/
+    if cwd.name == "src" and (cwd.parent / "data").is_dir():
         return cwd.parent
+
+    # Run from notebooks/
+    if cwd.name == "notebooks" and (cwd.parent / "src").is_dir() and (cwd.parent / "data").is_dir():
+        return cwd.parent
+
+    # Generic fallback: walk upward until we find src/ and data/
+    for parent in [cwd, *cwd.parents]:
+        if (parent / "src").is_dir() and (parent / "data").is_dir():
+            return parent
+
     return cwd
 
 
