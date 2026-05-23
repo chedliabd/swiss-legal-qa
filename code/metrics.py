@@ -7,6 +7,25 @@ from __future__ import annotations
 from .citations import extract_citations
 
 
+# Treat the German (OR) and French/Italian (CO) abbreviations for SR 220 as the
+# same law when scoring citations. This avoids penalising a correct article just
+# because the model answered with a different official-language abbreviation.
+_LAW_ALIASES = {"OR": "CO"}
+
+
+def _canon_pair(pair) -> tuple[str, str]:
+    law, num = pair
+    return (_LAW_ALIASES.get(str(law), str(law)), str(num))
+
+
+def _canon_corpus(corpus_articles: dict[str, set]) -> dict[str, set]:
+    out: dict[str, set] = {}
+    for law, nums in corpus_articles.items():
+        canon = _LAW_ALIASES.get(str(law), str(law))
+        out.setdefault(canon, set()).update(str(n) for n in nums)
+    return out
+
+
 def citation_metrics(
     generated_text: str,
     gold_citations: list[tuple[str, str]],
@@ -30,8 +49,9 @@ def citation_metrics(
         hallucination_rate, n_extracted, restrict_to_corpus.
     """
     raw = extract_citations(generated_text)
-    extracted_pairs = {(c["law"], c["num"]) for c in raw}
-    gold = set(map(tuple, gold_citations))
+    extracted_pairs = {_canon_pair((c["law"], c["num"])) for c in raw}
+    gold = {_canon_pair(c) for c in gold_citations}
+    corpus_articles = _canon_corpus(corpus_articles)
 
     if restrict_to_corpus:
         in_corpus = set(corpus_articles.keys())

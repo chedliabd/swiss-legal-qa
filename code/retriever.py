@@ -20,6 +20,8 @@ class FaissRetriever:
         results = []
 
         for score, idx in zip(scores[0], indices[0]):
+            if idx < 0 or idx >= len(self.articles):
+                continue
             article = self.articles[idx]
 
             results.append({

@@ -1,8 +1,8 @@
 from pathlib import Path
 
 
-SRC_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = SRC_DIR.parent if SRC_DIR.name == "src" else SRC_DIR
+CODE_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = CODE_DIR.parent if CODE_DIR.name == "code" else CODE_DIR
 
 LEGAL_RAG_DIR = PROJECT_ROOT / "legal_rag"
 DATA_DIR = LEGAL_RAG_DIR / "data"

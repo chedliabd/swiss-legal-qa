@@ -8,8 +8,8 @@ from __future__ import annotations
 
 import re
 
-# Law abbreviations across FR/DE/IT — ordered longest-first to avoid
-# partial matches (e.g. "StGB" before "GB").
+# Law abbreviations across FR/DE/IT. Sort longest-first to avoid partial
+# matches if abbreviations are extended in the future.
 _LAW_ABBREVS = (
     # Code of Obligations
     "OR", "CO",
@@ -33,7 +33,8 @@ _LAW_ABBREVS = (
     "ArG",
 )
 
-_LAW_PATTERN = "|".join(re.escape(a) for a in _LAW_ABBREVS)
+_LAW_PATTERN = "|".join(re.escape(a) for a in sorted(_LAW_ABBREVS, key=len, reverse=True))
+_LAW_TOKEN = r"\[?(" + _LAW_PATTERN + r")\]?"
 
 # Matches: Art./art./Article/article/Artikel + number (optional sub-parts) + law abbrev
 # Also: law abbrev + Art. + number (less common but appears in German decisions)
@@ -42,12 +43,12 @@ _CITATION_RE = re.compile(
     (?:
         # art-first: "Art. 42 al. 1 OR"  /  "art. 42 Abs. 2 ZGB"
         [Aa]rt(?:icle|ikel)?\.?\s+(\d+(?:[a-z])?)\s*
-        (?:(?:al|Abs|cpv|Ziff|lit|let)\.\s*\d+\s*)*
-        (?:et\s+s\.\s*)?
-        \b(""" + _LAW_PATTERN + r""")
+        (?:(?:al|Abs|cpv|Ziff|lit|let)\.?\s*\d+\s*)*
+        (?:et\s+s\.?\s*)?
+        """ + _LAW_TOKEN + r"""
         |
-        # law-first: "OR Art. 42"
-        \b(""" + _LAW_PATTERN + r""")\s+
+        # law-first: "OR Art. 42" or "[CO] Art. 42"
+        """ + _LAW_TOKEN + r"""\s+
         [Aa]rt\.?\s+(\d+(?:[a-z])?)
     )
     """,
