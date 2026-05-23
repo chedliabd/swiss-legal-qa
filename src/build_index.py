@@ -58,6 +58,16 @@ print(f"Project root:  {PROJECT_ROOT}")
 print(f"Articles dir:  {ARTICLES_DIR}")
 print(f"Output dir:    {LEGAL_RAG_DIR}")
 
+MERGED_INDEX_PATH = INDEX_DIR / "sr220_all_langs_bge_m3.index"
+MERGED_ARTICLES_PATH = DATA_DIR / "sr220_articles_all_langs.json"
+
+# Fast guard: if merged outputs already exist, skip full rebuild.
+if MERGED_INDEX_PATH.exists() and MERGED_ARTICLES_PATH.exists():
+    print("\nMerged index + metadata already exist. Skipping rebuild.")
+    print(f"   Existing merged index : {MERGED_INDEX_PATH}")
+    print(f"   Existing metadata     : {MERGED_ARTICLES_PATH}")
+    raise SystemExit(0)
+
 print("Loading embedding model...")
 embedding_model = SentenceTransformer("BAAI/bge-m3")
 dim = embedding_model.get_embedding_dimension()
@@ -140,9 +150,6 @@ for lang, xml_path, law_name in LANGUAGES:
     all_articles.extend(parsed_articles)
 
     print(f"[{lang.upper()}] Done. Merged index now has {merged_index.ntotal} vectors.")
-
-MERGED_INDEX_PATH = INDEX_DIR / "sr220_all_langs_bge_m3.index"
-MERGED_ARTICLES_PATH = DATA_DIR / "sr220_articles_all_langs.json"
 
 faiss.write_index(merged_index, str(MERGED_INDEX_PATH))
 with open(MERGED_ARTICLES_PATH, "w", encoding="utf-8") as f:
