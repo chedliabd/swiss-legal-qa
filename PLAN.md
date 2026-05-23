@@ -52,23 +52,23 @@ Same as v1 plan:
 
 ---
 
-## 4. Shared `src/` additions (do these first — half day, one person)
+## 4. Shared `code/` additions (do these first — half day, one person)
 
 Identical to v1 plan with one simplification:
 
-### 4.1 `src/citations.py` ✓ done
+### 4.1 `code/citations.py` ✓ done
 
 Same as v1.
 
-### 4.2 `src/metrics.py` ✓ done
+### 4.2 `code/metrics.py` ✓ done
 
 Same as v1.
 
-### 4.3 ~~`src/raft_format.py`~~ → **deferred to final**
+### 4.3 ~~`code/raft_format.py`~~ → **deferred to final**
 
 We do not need quote-then-reason templating or abstention strings for Domain QLoRA. The Domain FT data is plain `(facts, rehydrated_considerations)` pairs, formatted with the standard Apertus chat template.
 
-### 4.4 `src/rehydration.py` ✓ done
+### 4.4 `code/rehydration.py` ✓ done
 
 Replace `<ref-law>` and `<ref-ruling>` placeholders in `considerations` text with readable citation markers. This is the only piece of Chedly's heavier RAFT work we still need.
 
@@ -126,7 +126,7 @@ def rehydrate_citations(considerations, laws_list, law_lookup):
 
 3. **Build the Domain FT dataset.** For each filtered training case:
    ```python
-   from src.rehydration import rehydrate_citations
+   from code.rehydration import rehydrate_citations
    def make_domain_ft_example(row):
        rehydrated = rehydrate_citations(row["considerations"], row["laws_list"], law_lookup)
        return {
@@ -206,9 +206,9 @@ def rehydrate_citations(considerations, laws_list, law_lookup):
 
 4. **Smoke eval on 20 held-out examples.** Just verify the adapter generates fluent text in all three languages — don't catastrophic-forget Italian. Full eval is Loïc's job.
 
-5. **Save and hand off.** `model.save_pretrained(ARTIFACTS/"domain_adapter_v1")` — Loïc loads it into pipelines 3 and 4.
+5. **Save and hand off.** `model.save_pretrained(ARTIFACTS/"domain_adapter_v1"/"checkpoint-443")` — Loïc loads it into pipelines 3 and 4.
 
-**Deliverable:** `artifacts/domain_adapter_v1/` (PEFT adapter).
+**Deliverable:** `artifacts/domain_adapter_v1/checkpoint-443/` (PEFT adapter).
 
 **Time:** 2 hours setup + 2–4 hours training. Comfortably fits Day 1 afternoon + evening.
 
@@ -230,7 +230,7 @@ def rehydrate_citations(considerations, laws_list, law_lookup):
    ```python
    from peft import PeftModel
    gen_ft = ApertusGenerator(GENERATION_MODEL)
-   gen_ft.model = PeftModel.from_pretrained(gen_ft.model, ARTIFACTS/"domain_adapter_v1")
+   gen_ft.model = PeftModel.from_pretrained(gen_ft.model, ARTIFACTS/"domain_adapter_v1"/"checkpoint-443")
    ```
 
 5. **Pipeline 4: Domain-FT + RAG** (Léo's adapter + retrieval). Reuse the `LegalRAG` machinery but swap the generator.
@@ -253,7 +253,7 @@ def rehydrate_citations(considerations, laws_list, law_lookup):
 
 ```
 Day 1 morning:
-  One member: Land shared code (src/citations.py, src/metrics.py, src/rehydration.py)
+  One member: Land shared code (code/citations.py, code/metrics.py, code/rehydration.py)
   Chedly:     Start filtering doc2doc_ir
   Aziz:       Skeleton retrieval-eval code (waiting for benchmark)
   Loïc:       Skeleton loic_domingos_330520.ipynb with baseline + RAG smoke tests
@@ -300,7 +300,7 @@ bench = load_from_disk(ARTIFACTS/"benchmark_v1")
 assert len(bench) >= 200 and "gold_citations" in bench.features
 
 # 3. Loïc's metrics
-from src.metrics import citation_metrics
+from code.metrics import citation_metrics
 ex = bench[0]
 ans = rag.answer(ex["question"])["answer"]
 m = citation_metrics(ans, ex["gold_citations"], corpus_articles)
@@ -309,7 +309,7 @@ assert "hallucination_rate" in m
 # 4. Léo's adapter (Path A only)
 from peft import PeftModel
 try:
-    PeftModel.from_pretrained(gen.model, ARTIFACTS/"domain_adapter_v1")
+    PeftModel.from_pretrained(gen.model, ARTIFACTS/"domain_adapter_v1"/"checkpoint-443")
     print("Path A: Domain adapter loaded ✓")
 except FileNotFoundError:
     print("Path B: submitting with pipelines 1 & 2 only")
@@ -351,7 +351,7 @@ Make this split explicit in the report. It is a defensible design choice, not a 
 **The fix for the metric (implemented in `loic_domingos_330520.ipynb`).** Compute citation metrics **two ways** and report both:
 
 ```python
-# In src/metrics.py — extend citation_metrics with a corpus_filter param
+# In code/metrics.py — extend citation_metrics with a corpus_filter param
 
 def citation_metrics(generated_text, gold_citations, corpus_articles,
                      restrict_to_corpus=False):
@@ -439,13 +439,13 @@ This single section converts the obvious reviewer objections into pre-empted, sc
 
 ## 10. Pre-submission checklist
 
-- [ ] Shared code (`src/citations.py`, `src/metrics.py`, `src/rehydration.py`) landed
-- [ ] `src/metrics.py` supports the `restrict_to_corpus` flag (§9.2)
+- [ ] Shared code (`code/citations.py`, `code/metrics.py`, `code/rehydration.py`) landed
+- [ ] `code/metrics.py` supports the `restrict_to_corpus` flag (§9.2)
 - [ ] `aziz_hamza_351374.ipynb` ships `corpus_articles.json` + retrieval metrics + RAG smoke test
 - [ ] `chedly_abdennebi_329514.ipynb` ships `domain_ft_train_v1` + `benchmark_v1` + dataset card
 - [ ] `loic_domingos_330520.ipynb` reports citation metrics in **both** modes (overall and SR-220-only) per pipeline per language
 - [ ] `loic_domingos_330520.ipynb` runs pipelines 1 & 2 on full benchmark
-- [ ] Path A: `leo_bruneau_341902.ipynb` produces `domain_adapter_v1`, pipelines 3 & 4 added to `loic_domingos_330520.ipynb`
+- [ ] Path A: `leo_bruneau_341902.ipynb` produces `domain_adapter_v1/checkpoint-443`, pipelines 3 & 4 added to `loic_domingos_330520.ipynb`
 - [ ] Path B: `leo_bruneau_341902.ipynb` documents the planned approach and shows a smoke training run
 - [ ] Integration smoke test passes
 - [ ] `artifacts/DATASET_CARD.md` written, including rehydration match rate (§9.5)
