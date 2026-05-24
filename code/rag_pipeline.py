@@ -75,21 +75,17 @@ class LegalRAG:
         return context
 
     def build_prompt(self, question, context, lang_code):
+        # Returns (system, user) for the Apertus chat template.
         language = lang_code_to_name(lang_code)
-        return f"""You are a Swiss legal assistant.
-Answer ONLY using the provided articles.
-Always cite the article numbers you use (e.g. CO Art. 127).
-Answer in {language}.
-If the context is insufficient, say so explicitly.
-
-Context:
-{context}
-
-Question:
-{question}
-
-Answer:
-"""
+        system = (
+            "You are a Swiss legal assistant.\n"
+            "Answer ONLY using the provided articles.\n"
+            "Always cite the article numbers you use (e.g. CO Art. 127).\n"
+            f"Answer in {language}.\n"
+            "If the context is insufficient, say so explicitly."
+        )
+        user = f"Context:\n{context}\n\nQuestion:\n{question}"
+        return system, user
 
     def answer(self, question: str, k: int = 5):
         lang_code = detect_lang_code(question)
@@ -99,13 +95,13 @@ Answer:
         results   = retriever.search(question, k=k)
 
         context = self.build_context(results)
-        prompt  = self.build_prompt(question, context, lang_code)
-        answer  = self.generator.generate(prompt)
+        system, user = self.build_prompt(question, context, lang_code)
+        answer = self.generator.chat(user, system=system)
 
         return {
             "question":           question,
             "detected_language":  lang_code_to_name(lang_code),
             "retrieved_articles": results,
-            "prompt":             prompt,
+            "prompt":             f"{system}\n\n{user}",
             "answer":             answer
         }

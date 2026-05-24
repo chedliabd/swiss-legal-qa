@@ -34,3 +34,33 @@ class ApertusGenerator:
             outputs[0][input_length:],
             skip_special_tokens=True
         ).strip()
+
+    def chat(self, user: str, system: str = None, max_new_tokens: int = 1024):
+        # Apertus is an instruct model and expects its chat template. tokenize=True
+        # lets the template own the special tokens (single BOS); building the string
+        # with tokenize=False and re-tokenizing double-adds <s> and breaks generation.
+        messages = []
+        if system:
+            messages.append({"role": "system", "content": system})
+        messages.append({"role": "user", "content": user})
+
+        input_ids = self.tokenizer.apply_chat_template(
+            messages,
+            add_generation_prompt=True,
+            return_tensors="pt",
+        ).to(self.model.device)
+        attention_mask = torch.ones_like(input_ids)
+
+        with torch.no_grad():
+            outputs = self.model.generate(
+                input_ids=input_ids,
+                attention_mask=attention_mask,
+                max_new_tokens=max_new_tokens,
+                do_sample=False,
+                pad_token_id=self.tokenizer.pad_token_id,
+            )
+
+        return self.tokenizer.decode(
+            outputs[0][input_ids.shape[1]:],
+            skip_special_tokens=True
+        ).strip()

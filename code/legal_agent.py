@@ -36,7 +36,14 @@ class Runner:
     def run(agent: Agent, input: MessageInput, k: int = 5) -> dict:
         user_message = _latest_user_message(input)
         agent_prompt = _build_agent_prompt(agent, user_message)
-        raw_output = agent.generator.generate(agent_prompt, max_new_tokens=256)
+        # Apertus is an instruct model: route the ReAct prompt through the chat
+        # template (system = instructions, user = tools + message) for consistency
+        # with the RAG / baseline / FT paths.
+        raw_output = agent.generator.chat(
+            _build_agent_user(agent, user_message),
+            system=agent.instructions,
+            max_new_tokens=256,
+        )
         action, tool_input, final_answer = _parse_agent_output(raw_output, user_message)
 
         if action != "final":
@@ -85,14 +92,17 @@ def _tool_descriptions(agent: Agent) -> str:
     return "\n".join(lines)
 
 
-def _build_agent_prompt(agent: Agent, user_message: str) -> str:
-    return f"""{agent.instructions}
-
-Available tools:
+def _build_agent_user(agent: Agent, user_message: str) -> str:
+    return f"""Available tools:
 {_tool_descriptions(agent)}
 
 User: {user_message}
 """
+
+
+def _build_agent_prompt(agent: Agent, user_message: str) -> str:
+    # Combined text kept for logging/debugging (the `agent_prompt` result field).
+    return f"{agent.instructions}\n\n{_build_agent_user(agent, user_message)}"
 
 
 def _parse_agent_output(output: str, original_message: str):
