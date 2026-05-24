@@ -18,19 +18,19 @@ def find_project_root() -> Path:
 
     cwd = Path.cwd().resolve()
 
-    # Run from repo root
+    # run from repo root
     if (cwd / "code").is_dir() and (cwd / "data").is_dir():
         return cwd
 
-    # Run from code/
+    # run from code
     if cwd.name == "code" and (cwd.parent / "data").is_dir():
         return cwd.parent
 
-    # Run from notebooks/
+    # run from notebooks
     if cwd.name == "notebooks" and (cwd.parent / "code").is_dir() and (cwd.parent / "data").is_dir():
         return cwd.parent
 
-    # Generic fallback: walk upward until we find code/ and data/
+    # fallback walk up until code and data found
     for parent in [cwd, *cwd.parents]:
         if (parent / "code").is_dir() and (parent / "data").is_dir():
             return parent
@@ -45,11 +45,43 @@ DATA_DIR = LEGAL_RAG_DIR / "data"
 INDEX_DIR = LEGAL_RAG_DIR / "indexes"
 EMBEDDINGS_DIR = LEGAL_RAG_DIR / "embeddings"
 
-LANGUAGES = [
-    ("fr", ARTICLES_DIR / "RS-220-01012026-FR.xml", "Code des obligations suisse", "CO"),
-    ("de", ARTICLES_DIR / "RS-220-01012026-DE.xml", "Schweizerisches Obligationenrecht", "OR"),
-    ("it", ARTICLES_DIR / "RS-220-01012026-IT.xml", "Codice delle obbligazioni svizzero", "CO"),
+LANG_CODES = ("fr", "de", "it")
+
+# XML files live at data/raw/articles/RS-<sr>-<ddmmyyyy>-<LANG>.xml; they are
+# located by SR number via glob, so the consolidation date in the name is free.
+
+# Multi-law corpus. Each law lists its SR (classified compilation) number and,
+# per language, the display name + the citation abbreviation used downstream
+# (must match what citations.py / metrics.py expect). All files share the same
+# Fedlex Akoma Ntoso schema, so one parser handles every law.
+LAWS = [
+    {"sr": "220", "langs": {
+        "fr": ("Code des obligations suisse", "CO"),
+        "de": ("Schweizerisches Obligationenrecht", "OR"),
+        "it": ("Codice delle obbligazioni svizzero", "CO"),
+    }},
+    {"sr": "173.110", "langs": {
+        "fr": ("Loi sur le Tribunal fédéral", "LTF"),
+        "de": ("Bundesgerichtsgesetz", "BGG"),
+        "it": ("Legge sul Tribunale federale", "LTF"),
+    }},
+    {"sr": "311.0", "langs": {
+        "fr": ("Code pénal suisse", "CP"),
+        "de": ("Schweizerisches Strafgesetzbuch", "StGB"),
+        "it": ("Codice penale svizzero", "CP"),
+    }},
+    {"sr": "312.0", "langs": {
+        "fr": ("Code de procédure pénale suisse", "CPP"),
+        "de": ("Schweizerische Strafprozessordnung", "StPO"),
+        "it": ("Codice di diritto processuale penale svizzero", "CPP"),
+    }},
 ]
+
+# Output filenames keep the legacy sr220_ prefix so existing consumers
+# (config.py, rag_pipeline.py, aziz notebook) keep loading them unchanged;
+# each per-language file now spans every law in LAWS, disambiguated by the
+# per-article "law"/"source" metadata.
+ALL_SOURCES = {f"SR{law['sr']}" for law in LAWS}
 
 ARTICLE_NUM_RE = re.compile(r"Art\.\s*(\d+[a-z]?)", re.IGNORECASE)
 
@@ -64,6 +96,50 @@ def normalize_article_num(raw: str | None) -> str | None:
     fallback = re.search(r"\b(\d+[a-z]?)\b", raw, re.IGNORECASE)
     return fallback.group(1) if fallback else None
 
+
+def parse_law_xml(xml_path, lang, law_name, law_abbrev, source):
+    """Parse one Fedlex Akoma Ntoso law file into a list of article dicts."""
+    with open(xml_path, "r", encoding="utf-8") as f:
+        soup = BeautifulSoup(f, "xml")
+
+    parsed_articles = []
+    for article in soup.find_all("article"):
+        article_id = article.get("eId")
+        article_num_tag = article.find("num", recursive=False)
+        article_num_raw = article_num_tag.get_text(" ", strip=True) if article_num_tag else None
+        article_num = normalize_article_num(article_num_raw)
+        citation = f"{law_abbrev} Art. {article_num}" if article_num else None
+
+        paragraphs = []
+        for para in article.find_all("paragraph", recursive=False):
+            para_num_tag = para.find("num", recursive=False)
+            para_num = para_num_tag.get_text(" ", strip=True) if para_num_tag else None
+            text = para.get_text(" ", strip=True)
+            if para_num and text.startswith(para_num):
+                text = text[len(para_num):].strip()
+            paragraphs.append({"paragraph_num": para_num, "text": text})
+
+        full_text = "\n".join(
+            f"{p['paragraph_num']} {p['text']}" if p["paragraph_num"] else p["text"]
+            for p in paragraphs
+        )
+        retrieval_text = f"{law_name}. {citation}. {full_text}"
+
+        parsed_articles.append(
+            {
+                "article_id": article_id,
+                "article_num": article_num,
+                "citation": citation,
+                "law": law_abbrev,
+                "language": lang,
+                "source": source,
+                "text": full_text,
+                "retrieval_text": retrieval_text,
+                "paragraphs": paragraphs,
+            }
+        )
+    return parsed_articles
+
 os.makedirs(DATA_DIR, exist_ok=True)
 os.makedirs(INDEX_DIR, exist_ok=True)
 os.makedirs(EMBEDDINGS_DIR, exist_ok=True)
@@ -75,11 +151,11 @@ print(f"Output dir:    {LEGAL_RAG_DIR}")
 MERGED_INDEX_PATH = INDEX_DIR / "sr220_all_langs_bge_m3.index"
 MERGED_ARTICLES_PATH = DATA_DIR / "sr220_articles_all_langs.json"
 
-# Fast guard: if all current-format outputs already exist, skip full rebuild. Do
-# not raise SystemExit here: this file is executed inside a notebook with exec(...).
+# fast guard skip rebuild if outputs exist
+# file runs via notebook exec
 def outputs_are_current() -> bool:
     required = [MERGED_INDEX_PATH, MERGED_ARTICLES_PATH]
-    for lang, _, _, _ in LANGUAGES:
+    for lang in LANG_CODES:
         required.extend([
             INDEX_DIR / f"sr220_{lang}_bge_m3.index",
             DATA_DIR / f"sr220_articles_{lang}.json",
@@ -90,7 +166,11 @@ def outputs_are_current() -> bool:
         with open(MERGED_ARTICLES_PATH, encoding="utf-8") as f:
             articles = json.load(f)
         sample = next((a for a in articles if a.get("article_num")), None)
-        return bool(sample and not str(sample["article_num"]).startswith("Art."))
+        num_ok = bool(sample and not str(sample["article_num"]).startswith("Art."))
+        # rebuild if the configured law set changed (e.g. new laws added)
+        present_sources = {a.get("source") for a in articles}
+        sources_ok = ALL_SOURCES.issubset(present_sources)
+        return num_ok and sources_ok
     except Exception:
         return False
 
@@ -109,54 +189,31 @@ if not SKIP_REBUILD:
     merged_index = faiss.IndexFlatIP(dim)
     all_articles = []
 
-    for lang, xml_path, law_name, law_abbrev in LANGUAGES:
-        if not xml_path.exists():
-            print(f"[{lang.upper()}] WARNING: {xml_path} not found - skipping.")
+    for lang in LANG_CODES:
+        # parse every configured law for this language into one corpus
+        parsed_articles = []
+        for law in LAWS:
+            if lang not in law["langs"]:
+                continue
+            law_name, law_abbrev = law["langs"][lang]
+            source = f"SR{law['sr']}"
+            # match by SR number regardless of the consolidation date in the filename
+            candidates = sorted(ARTICLES_DIR.glob(f"RS-{law['sr']}-*-{lang.upper()}.xml"))
+            if not candidates:
+                print(f"[{lang.upper()}] WARNING: no RS-{law['sr']}-*-{lang.upper()}.xml - skipping {law_abbrev}.")
+                continue
+            xml_path = candidates[-1]  # latest date if several
+
+            print(f"[{lang.upper()}] Parsing {xml_path.name} ({law_abbrev}) ...")
+            law_articles = parse_law_xml(xml_path, lang, law_name, law_abbrev, source)
+            print(f"[{lang.upper()}]   {law_abbrev}: {len(law_articles)} articles.")
+            parsed_articles.extend(law_articles)
+
+        if not parsed_articles:
+            print(f"[{lang.upper()}] No articles parsed - skipping language.")
             continue
 
-        print(f"\n[{lang.upper()}] Parsing {xml_path} ...")
-        with open(xml_path, "r", encoding="utf-8") as f:
-            soup = BeautifulSoup(f, "xml")
-
-        xml_articles = soup.find_all("article")
-        parsed_articles = []
-
-        for article in xml_articles:
-            article_id = article.get("eId")
-            article_num_tag = article.find("num", recursive=False)
-            article_num_raw = article_num_tag.get_text(" ", strip=True) if article_num_tag else None
-            article_num = normalize_article_num(article_num_raw)
-            citation = f"{law_abbrev} Art. {article_num}" if article_num else None
-
-            paragraphs = []
-            for para in article.find_all("paragraph", recursive=False):
-                para_num_tag = para.find("num", recursive=False)
-                para_num = para_num_tag.get_text(" ", strip=True) if para_num_tag else None
-                text = para.get_text(" ", strip=True)
-                if para_num and text.startswith(para_num):
-                    text = text[len(para_num):].strip()
-                paragraphs.append({"paragraph_num": para_num, "text": text})
-
-            full_text = "\n".join(
-                f"{p['paragraph_num']} {p['text']}" if p["paragraph_num"] else p["text"]
-                for p in paragraphs
-            )
-            retrieval_text = f"{law_name}. {citation}. {full_text}"
-
-            parsed_articles.append(
-                {
-                    "article_id": article_id,
-                    "article_num": article_num,
-                    "citation": citation,
-                    "language": lang,
-                    "source": "SR220",
-                    "text": full_text,
-                    "retrieval_text": retrieval_text,
-                    "paragraphs": paragraphs,
-                }
-            )
-
-        print(f"[{lang.upper()}] Parsed {len(parsed_articles)} articles.")
+        print(f"[{lang.upper()}] Total parsed: {len(parsed_articles)} articles across {len(LAWS)} laws.")
 
         articles_path = DATA_DIR / f"sr220_articles_{lang}.json"
         with open(articles_path, "w", encoding="utf-8") as f:
@@ -196,5 +253,5 @@ if not SKIP_REBUILD:
     print(f"   Merged index saved  -> {MERGED_INDEX_PATH}")
     print(f"   All articles saved  -> {MERGED_ARTICLES_PATH}")
     print("\n   Per-language indexes:")
-    for lang, _, _, _ in LANGUAGES:
+    for lang in LANG_CODES:
         print(f"   -> {INDEX_DIR / f'sr220_{lang}_bge_m3.index'}")
