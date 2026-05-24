@@ -8,51 +8,80 @@ from __future__ import annotations
 
 import re
 
-# Law abbreviations across FR/DE/IT. Sort longest-first to avoid partial
-# matches if abbreviations are extended in the future.
+# law abbreviations fr de it sort longest first avoid partial
+# matches if abbreviations grow later
 _LAW_ABBREVS = (
-    # Code of Obligations
+    # code of obligations
     "OR", "CO",
-    # Civil Code
+    # civil code
     "ZGB", "CC",
-    # Criminal Code
+    # criminal code
     "StGB", "CP",
-    # Federal Supreme Court Act
+    # federal supreme court act
     "BGG", "LTF",
-    # Civil Procedure Code
+    # civil procedure code
     "ZPO", "CPC",
-    # Administrative Procedure Act
+    # administrative procedure act
     "VwVG", "PA",
-    # Debt Enforcement and Bankruptcy
+    # debt enforcement and bankruptcy
     "SchKG", "LP",
-    # VAT Act
+    # VAT act
     "MWSTG", "LTVA",
-    # Insurance Contract Act
+    # insurance contract act
     "VVG", "LCA",
-    # Labor Code
+    # labor code
     "ArG",
 )
 
+_LAW_CANON = {a.lower(): a for a in _LAW_ABBREVS}
 _LAW_PATTERN = "|".join(re.escape(a) for a in sorted(_LAW_ABBREVS, key=len, reverse=True))
-_LAW_TOKEN = r"\[?(" + _LAW_PATTERN + r")\]?"
+_LAW_TOKEN = r"(?<!\w)\[?(" + _LAW_PATTERN + r")\]?(?!\w)"
 
-# Matches: Art./art./Article/article/Artikel + number (optional sub-parts) + law abbrev
-# Also: law abbrev + Art. + number (less common but appears in German decisions)
+# Full law names commonly emitted by models or present after placeholder
+# rehydration. Normalise them to the same abbreviations used elsewhere.
+_LAW_NAME_ALIASES = {
+    # SR 220: Code of Obligations / Obligationenrecht
+    "code des obligations": "CO",
+    "codice delle obbligazioni": "CO",
+    "obligationenrecht": "OR",
+    "schweizerischen obligationenrechts": "OR",
+    "schweizerische obligationenrecht": "OR",
+    # Swiss Civil Code
+    "code civil": "CC",
+    "codice civile": "CC",
+    "zivilgesetzbuch": "ZGB",
+    # Criminal Code
+    "code pénal": "CP",
+    "code penal": "CP",
+    "codice penale": "CP",
+    "strafgesetzbuch": "StGB",
+}
+_LAW_NAME_PATTERN = "|".join(
+    re.escape(a) for a in sorted(_LAW_NAME_ALIASES, key=len, reverse=True)
+)
+_LAW_NAME_TOKEN = r"(" + _LAW_NAME_PATTERN + r")"
+
+# Match both compact legal citations and natural-language citations:
+#   Art. 127 CO / art. 127 [CO] / CO Art. 127 / CO 127 / 127 CO
+#   article 127 du Code des obligations / Artikel 127 Obligationenrecht
 _CITATION_RE = re.compile(
     r"""
     (?:
-        # art-first: "Art. 42 al. 1 OR"  /  "art. 42 Abs. 2 ZGB"
-        [Aa]rt(?:icle|ikel)?\.?\s+(\d+(?:[a-z])?)\s*
+        # art first + abbreviation/name
+        (?:[Aa]rt(?:icle|ikel|icolo)?\.?|[Aa]rt\.)\s+(\d+(?:[a-z])?)\s*
         (?:(?:al|Abs|cpv|Ziff|lit|let)\.?\s*\d+\s*)*
         (?:et\s+s\.?\s*)?
-        """ + _LAW_TOKEN + r"""
+        (?:de\s+l['’]?|du|de\s+la|des|del|della|delle|im|im\s+|des\s+)?\s*
+        (?:""" + _LAW_TOKEN + r"""|""" + _LAW_NAME_TOKEN + r""")
         |
-        # law-first: "OR Art. 42" or "[CO] Art. 42"
-        """ + _LAW_TOKEN + r"""\s+
-        [Aa]rt\.?\s+(\d+(?:[a-z])?)
+        # abbreviation first
+        """ + _LAW_TOKEN + r"""\s+(?:[Aa]rt\.?\s*)?(\d+(?:[a-z])?)
+        |
+        # bare number first: "127 CO", "716 OR", "70 CP"
+        (?<!\d)(\d+(?:[a-z])?)\s+""" + _LAW_TOKEN + r"""
     )
     """,
-    re.VERBOSE,
+    re.VERBOSE | re.IGNORECASE,
 )
 
 
@@ -64,10 +93,16 @@ def extract_citations(text: str) -> list[dict]:
     """
     results = []
     for m in _CITATION_RE.finditer(text):
-        if m.group(1) and m.group(2):
-            # art-first form
-            results.append({"law": m.group(2), "num": m.group(1)})
-        elif m.group(3) and m.group(4):
-            # law-first form
-            results.append({"law": m.group(3), "num": m.group(4)})
+        if m.group(1) and (m.group(2) or m.group(3)):
+            # art first form: abbreviation or full law name
+            law = m.group(2) or _LAW_NAME_ALIASES.get(m.group(3).lower(), m.group(3))
+            results.append({"law": _LAW_CANON.get(str(law).lower(), law), "num": m.group(1)})
+        elif m.group(4) and m.group(5):
+            # law first form
+            law = _LAW_CANON.get(m.group(4).lower(), m.group(4))
+            results.append({"law": law, "num": m.group(5)})
+        elif m.group(6) and m.group(7):
+            # bare number first form
+            law = _LAW_CANON.get(m.group(7).lower(), m.group(7))
+            results.append({"law": law, "num": m.group(6)})
     return results
