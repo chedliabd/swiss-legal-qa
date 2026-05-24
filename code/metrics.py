@@ -7,9 +7,9 @@ from __future__ import annotations
 from .citations import extract_citations
 
 
-# Treat the German (OR) and French/Italian (CO) abbreviations for SR 220 as the
-# same law when scoring citations. This avoids penalising a correct article just
-# because the model answered with a different official-language abbreviation.
+# treat SR 220 OR and CO as same law
+# avoid penalty for correct article with other language abbrev
+# same legal reference different official language
 _LAW_ALIASES = {"OR": "CO"}
 
 
@@ -62,8 +62,8 @@ def citation_metrics(
     fp = len(extracted_pairs - gold)
     fn = len(gold - extracted_pairs)
 
-    # A citation is a hallucination if its article number is not in the
-    # corpus for that law (fabricated article), regardless of restrict_to_corpus.
+    # hallucination if article number not in
+    # corpus for that law regardless of restrict_to_corpus
     halluc = sum(
         1 for law, num in extracted_pairs
         if num not in corpus_articles.get(law, set())

@@ -73,7 +73,7 @@ def rehydrate_append_fallback(
     if match_rate >= match_rate_threshold:
         return rehydrate_citations(text, laws_list, law_lookup), "inline"
 
-    # Fallback: strip placeholders and append citation list
+    # fallback strip placeholders append citation list
     clean = REF_LAW_RE.sub("", text)
     clean = REF_RULING_RE.sub("", clean)
     labels = []

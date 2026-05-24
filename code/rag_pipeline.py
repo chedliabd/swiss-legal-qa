@@ -11,14 +11,14 @@ from .retriever import FaissRetriever
 from .generator import ApertusGenerator
 
 
-# ── Language detection ─────────────────────────────────────────────────────────
+# language detection
 def detect_lang_code(text):
     """Returns language code: 'fr', 'de', 'it', or 'en'."""
     try:
         lang = detect(text)
         return lang if lang in ("fr", "de", "it", "en") else "fr"
     except Exception:
-        return "fr"  # default to French if detection fails
+        return "fr"  # default to french on detection failure
 
 
 def lang_code_to_name(code):
@@ -30,26 +30,26 @@ def lang_code_to_name(code):
     }.get(code, "French")
 
 
-# ── Index paths per language ───────────────────────────────────────────────────
-# English queries fall back to French index (no English SR 220 exists)
+# index paths by language
+# english queries fallback to french index (no english SR 220 exists)
 LANG_INDEX_PATHS = {
     "fr": INDEX_DIR / "sr220_fr_bge_m3.index",
     "de": INDEX_DIR / "sr220_de_bge_m3.index",
     "it": INDEX_DIR / "sr220_it_bge_m3.index",
-    "en": INDEX_DIR / "sr220_fr_bge_m3.index",  # fallback to FR
+    "en": INDEX_DIR / "sr220_fr_bge_m3.index",  # fallback to fr
 }
 
 LANG_ARTICLES_PATHS = {
     "fr": DATA_DIR / "sr220_articles_fr.json",
     "de": DATA_DIR / "sr220_articles_de.json",
     "it": DATA_DIR / "sr220_articles_it.json",
-    "en": DATA_DIR / "sr220_articles_fr.json",  # fallback to FR
+    "en": DATA_DIR / "sr220_articles_fr.json",  # fallback to fr
 }
 
 
 class LegalRAG:
     def __init__(self):
-        # Pre-load all 3 language retrievers and their articles
+        # preload three language retrievers and articles
         self.retrievers = {}
         self.articles   = {}
 
@@ -62,7 +62,7 @@ class LegalRAG:
                 embedding_model_name=EMBEDDING_MODEL
             )
 
-        # English reuses French retriever
+        # english reuses french retriever
         self.retrievers["en"] = self.retrievers["fr"]
         self.articles["en"]   = self.articles["fr"]
 
@@ -75,7 +75,7 @@ class LegalRAG:
         return context
 
     def build_prompt(self, question, context, lang_code):
-        # Returns (system, user) for the Apertus chat template.
+        # return system user for apertus chat template
         language = lang_code_to_name(lang_code)
         system = (
             "You are a Swiss legal assistant.\n"
@@ -90,7 +90,7 @@ class LegalRAG:
     def answer(self, question: str, k: int = 5):
         lang_code = detect_lang_code(question)
 
-        # Route to the correct language retriever
+        # route to matching language retriever
         retriever = self.retrievers[lang_code]
         results   = retriever.search(question, k=k)
 

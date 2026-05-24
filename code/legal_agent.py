@@ -36,9 +36,9 @@ class Runner:
     def run(agent: Agent, input: MessageInput, k: int = 5) -> dict:
         user_message = _latest_user_message(input)
         agent_prompt = _build_agent_prompt(agent, user_message)
-        # Apertus is an instruct model: route the ReAct prompt through the chat
-        # template (system = instructions, user = tools + message) for consistency
-        # with the RAG / baseline / FT paths.
+        # apertus instruct model: use chat template for react prompt
+        # system for instructions user for tools and message for consistency
+        # match rag baseline ft paths
         raw_output = agent.generator.chat(
             _build_agent_user(agent, user_message),
             system=agent.instructions,
@@ -101,7 +101,7 @@ User: {user_message}
 
 
 def _build_agent_prompt(agent: Agent, user_message: str) -> str:
-    # Combined text kept for logging/debugging (the `agent_prompt` result field).
+    # combined text for logging and debugging agent_prompt field
     return f"{agent.instructions}\n\n{_build_agent_user(agent, user_message)}"
 
 

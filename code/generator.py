@@ -29,16 +29,16 @@ class ApertusGenerator:
                 do_sample=False
             )
 
-        # Decode only the newly generated tokens (skip the prompt)
+        # decode only new tokens, skip prompt
         return self.tokenizer.decode(
             outputs[0][input_length:],
             skip_special_tokens=True
         ).strip()
 
     def chat(self, user: str, system: str = None, max_new_tokens: int = 1024):
-        # Apertus is an instruct model and expects its chat template. tokenize=True
-        # lets the template own the special tokens (single BOS); building the string
-        # with tokenize=False and re-tokenizing double-adds <s> and breaks generation.
+        # apertus instruct model expects chat template tokenizetrue
+        # template handles special tokens (single bos).
+        # with, tokenize=false re-tokenize adds extra <s> and breaks generation
         messages = []
         if system:
             messages.append({"role": "system", "content": system})
