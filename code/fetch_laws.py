@@ -19,7 +19,10 @@ from pathlib import Path
 SPARQL = "https://fedlex.data.admin.ch/sparqlendpoint"
 UA = "epfl-mnlp-g64/1.0 (legal RAG corpus build)"
 
-# SR numbers to fetch (CO/SR-220 is already committed; add it here to refresh it).
+# Every law in the retrieval corpus (must match build_index.py's LAWS). Used to
+# verify presence / fetch what's missing.
+CORPUS_SR = ["220", "173.110", "311.0", "312.0"]
+# Default download set for `python code/fetch_laws.py` (CO/SR-220 is committed).
 SR_NUMBERS = ["173.110", "311.0", "312.0"]
 LANGS = ["fr", "de", "it"]
 
@@ -69,9 +72,10 @@ def public_xml_url(consol_uri: str, lang: str) -> str:
     return m.group(1)
 
 
-def main() -> int:
+def fetch(sr_numbers) -> None:
+    """Download each SR number (all languages) into ARTICLES_DIR, verifying identity."""
     ARTICLES_DIR.mkdir(parents=True, exist_ok=True)
-    for sr in SR_NUMBERS:
+    for sr in sr_numbers:
         consol = resolve_consolidation(sr)
         date_compact = consol.rstrip("/").rsplit("/", 1)[-1]  # YYYYMMDD
         d = dt.datetime.strptime(date_compact, "%Y%m%d").strftime("%d%m%Y")
@@ -87,6 +91,10 @@ def main() -> int:
             out = ARTICLES_DIR / f"RS-{sr}-{d}-{lang.upper()}.xml"
             out.write_bytes(content)
             print(f"  [{lang}] {len(content):>9} bytes  FRBR={got} -> {out.name}")
+
+
+def main() -> int:
+    fetch(SR_NUMBERS)
     return 0
 
 
