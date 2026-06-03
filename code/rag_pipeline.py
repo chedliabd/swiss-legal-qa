@@ -31,19 +31,19 @@ def lang_code_to_name(code):
 
 
 # index paths by language
-# english queries fallback to french index (no english SR 220 exists)
+# english queries fallback to french index (no english law corpus exists)
 LANG_INDEX_PATHS = {
-    "fr": INDEX_DIR / "sr220_fr_bge_m3.index",
-    "de": INDEX_DIR / "sr220_de_bge_m3.index",
-    "it": INDEX_DIR / "sr220_it_bge_m3.index",
-    "en": INDEX_DIR / "sr220_fr_bge_m3.index",  # fallback to fr
+    "fr": INDEX_DIR / "swiss_laws_fr_bge_m3.index",
+    "de": INDEX_DIR / "swiss_laws_de_bge_m3.index",
+    "it": INDEX_DIR / "swiss_laws_it_bge_m3.index",
+    "en": INDEX_DIR / "swiss_laws_fr_bge_m3.index",  # fallback to fr
 }
 
 LANG_ARTICLES_PATHS = {
-    "fr": DATA_DIR / "sr220_articles_fr.json",
-    "de": DATA_DIR / "sr220_articles_de.json",
-    "it": DATA_DIR / "sr220_articles_it.json",
-    "en": DATA_DIR / "sr220_articles_fr.json",  # fallback to fr
+    "fr": DATA_DIR / "swiss_laws_articles_fr.json",
+    "de": DATA_DIR / "swiss_laws_articles_de.json",
+    "it": DATA_DIR / "swiss_laws_articles_it.json",
+    "en": DATA_DIR / "swiss_laws_articles_fr.json",  # fallback to fr
 }
 
 

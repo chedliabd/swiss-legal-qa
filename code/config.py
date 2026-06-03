@@ -16,5 +16,5 @@ ARTIFACTS = PROJECT_ROOT / "artifacts"
 EMBEDDING_MODEL = "BAAI/bge-m3"
 GENERATION_MODEL = "swiss-ai/Apertus-8B-Instruct-2509"
 
-ARTICLES_PATH = DATA_DIR / "sr220_articles_fr.json"
-INDEX_PATH = INDEX_DIR / "sr220_fr_bge_m3.index"
+ARTICLES_PATH = DATA_DIR / "swiss_laws_articles_fr.json"
+INDEX_PATH = INDEX_DIR / "swiss_laws_fr_bge_m3.index"

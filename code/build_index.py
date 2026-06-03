@@ -77,10 +77,9 @@ LAWS = [
     }},
 ]
 
-# Output filenames keep the legacy sr220_ prefix so existing consumers
-# (config.py, rag_pipeline.py, aziz notebook) keep loading them unchanged;
-# each per-language file now spans every law in LAWS, disambiguated by the
-# per-article "law"/"source" metadata.
+# Output filenames use a corpus-wide swiss_laws_ prefix. Each per-language
+# file spans every law in LAWS, disambiguated by the per-article "law"/"source"
+# metadata.
 ALL_SOURCES = {f"SR{law['sr']}" for law in LAWS}
 
 ARTICLE_NUM_RE = re.compile(r"Art\.\s*(\d+[a-z]?)", re.IGNORECASE)
@@ -148,8 +147,8 @@ print(f"Project root:  {PROJECT_ROOT}")
 print(f"Articles dir:  {ARTICLES_DIR}")
 print(f"Output dir:    {LEGAL_RAG_DIR}")
 
-MERGED_INDEX_PATH = INDEX_DIR / "sr220_all_langs_bge_m3.index"
-MERGED_ARTICLES_PATH = DATA_DIR / "sr220_articles_all_langs.json"
+MERGED_INDEX_PATH = INDEX_DIR / "swiss_laws_all_langs_bge_m3.index"
+MERGED_ARTICLES_PATH = DATA_DIR / "swiss_laws_articles_all_langs.json"
 
 # fast guard skip rebuild if outputs exist
 # file runs via notebook exec
@@ -157,8 +156,8 @@ def outputs_are_current() -> bool:
     required = [MERGED_INDEX_PATH, MERGED_ARTICLES_PATH]
     for lang in LANG_CODES:
         required.extend([
-            INDEX_DIR / f"sr220_{lang}_bge_m3.index",
-            DATA_DIR / f"sr220_articles_{lang}.json",
+            INDEX_DIR / f"swiss_laws_{lang}_bge_m3.index",
+            DATA_DIR / f"swiss_laws_articles_{lang}.json",
         ])
     if not all(path.exists() for path in required):
         return False
@@ -215,7 +214,7 @@ if not SKIP_REBUILD:
 
         print(f"[{lang.upper()}] Total parsed: {len(parsed_articles)} articles across {len(LAWS)} laws.")
 
-        articles_path = DATA_DIR / f"sr220_articles_{lang}.json"
+        articles_path = DATA_DIR / f"swiss_laws_articles_{lang}.json"
         with open(articles_path, "w", encoding="utf-8") as f:
             json.dump(parsed_articles, f, ensure_ascii=False, indent=2)
         print(f"[{lang.upper()}] Saved -> {articles_path}")
@@ -229,12 +228,12 @@ if not SKIP_REBUILD:
             normalize_embeddings=True,
         ).astype("float32")
 
-        emb_path = EMBEDDINGS_DIR / f"sr220_{lang}_bge_m3.npy"
+        emb_path = EMBEDDINGS_DIR / f"swiss_laws_{lang}_bge_m3.npy"
         np.save(emb_path, embeddings)
 
         lang_index = faiss.IndexFlatIP(dim)
         lang_index.add(embeddings)
-        lang_index_path = INDEX_DIR / f"sr220_{lang}_bge_m3.index"
+        lang_index_path = INDEX_DIR / f"swiss_laws_{lang}_bge_m3.index"
         faiss.write_index(lang_index, str(lang_index_path))
         print(f"[{lang.upper()}] Per-language index saved -> {lang_index_path}")
 
@@ -254,4 +253,4 @@ if not SKIP_REBUILD:
     print(f"   All articles saved  -> {MERGED_ARTICLES_PATH}")
     print("\n   Per-language indexes:")
     for lang in LANG_CODES:
-        print(f"   -> {INDEX_DIR / f'sr220_{lang}_bge_m3.index'}")
+        print(f"   -> {INDEX_DIR / f'swiss_laws_{lang}_bge_m3.index'}")
