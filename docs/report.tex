@@ -35,7 +35,7 @@
 \title{\vspace{-1.2em}\textbf{Where do legal answers invent their citations?}\\[0.4em]
 \large Five ways of answering Swiss federal-law questions with one 8-billion-parameter model,\\ compared on citation accuracy (French, German, Italian)}
 \author{}
-\date{\small Project report \textbullet{} the test half of the benchmark was generated and scored once, on 2 December 2026}
+\date{}
 
 \begin{document}
 \maketitle
@@ -44,7 +44,7 @@
 % ------------------------------------------------------------------ 1
 \section{Summary}
 
-This project measures how often a language model invents citations when it answers questions on Swiss federal law and which standard remedy reduces it, using one open model (Apertus-8B-Instruct) for every setup, so that only the method changes:
+Language models that answer legal questions cite articles that do not exist. This project measures how much that happens for Swiss federal law and which standard remedy reduces it, using one open model (Apertus-8B-Instruct) for every setup, so that only the method changes:
 \begin{enumerate}
   \item \textbf{Zero-shot}: the model answers from the case facts alone.
   \item \textbf{RAG}: the five most similar articles of a 20-law corpus are added to the prompt.
