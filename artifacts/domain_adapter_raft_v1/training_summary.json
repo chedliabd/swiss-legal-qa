@@ -1,0 +1,50 @@
+{
+  "config": {
+    "model_name": "swiss-ai/Apertus-8B-Instruct-2509",
+    "data_dir": "artifacts/domain_raft_train_v1",
+    "out_dir": "artifacts/domain_adapter_raft_v1",
+    "epochs": 2.0,
+    "learning_rate": 0.0002,
+    "lr_scheduler": "cosine",
+    "warmup_ratio": 0.03,
+    "per_device_batch": 2,
+    "grad_accum": 4,
+    "max_length": 4096,
+    "val_fraction": 0.04,
+    "seed": 42,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "max_steps": -1,
+    "limit": null,
+    "cpu": false,
+    "extra": {}
+  },
+  "tokens": {
+    "examples": 5502,
+    "tokens_total": 11577601,
+    "tokens_learned": 1758583,
+    "mean": 2104.2531806615775,
+    "p50": 2138.0,
+    "p99": 3008.9799999999996,
+    "max": 3519,
+    "truncated": 0
+  },
+  "n_train": 5282,
+  "n_val": 220,
+  "train_runtime_s": 11914.5512,
+  "train_loss": 0.837271192070215,
+  "eval_loss": [
+    0.8021258115768433,
+    0.7789095044136047
+  ],
+  "steps": 1322,
+  "seconds_per_step": 9.01,
+  "peak_gpu_gb": 29.3
+}

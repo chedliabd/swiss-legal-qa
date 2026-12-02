@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swiss-legal-qa"
+version = "0.1.0"
+description = "Mitigating hallucinations in multilingual (FR/DE/IT) Swiss legal QA: zero-shot vs RAG vs domain fine-tuning"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "pyarrow",
+    "tqdm",
+    "beautifulsoup4",
+    "lxml",
+    "langdetect",
+    "datasets",
+    "sentence-transformers",
+    "faiss-cpu",
+    "rank-bm25",
+    "scikit-learn",
+    "transformers",
+    "torch",
+]
+
+[project.optional-dependencies]
+train = ["peft", "trl", "accelerate"]
+eval = ["ragas", "langchain-huggingface"]
+dev = ["pytest", "nbformat", "ipykernel"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

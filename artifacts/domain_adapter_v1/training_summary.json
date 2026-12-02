@@ -1,0 +1,50 @@
+{
+  "config": {
+    "model_name": "swiss-ai/Apertus-8B-Instruct-2509",
+    "data_dir": "/workspace/swiss-legal-qa/artifacts/domain_ft_train_v1",
+    "out_dir": "/workspace/swiss-legal-qa/artifacts/domain_adapter_v1",
+    "epochs": 2.0,
+    "learning_rate": 0.0002,
+    "lr_scheduler": "cosine",
+    "warmup_ratio": 0.03,
+    "per_device_batch": 4,
+    "grad_accum": 2,
+    "max_length": 2048,
+    "val_fraction": 0.04,
+    "seed": 42,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "max_steps": -1,
+    "limit": null,
+    "cpu": false,
+    "extra": {}
+  },
+  "tokens": {
+    "examples": 5502,
+    "tokens_total": 4900819,
+    "tokens_learned": 1758583,
+    "mean": 890.734096692112,
+    "p50": 978.0,
+    "p99": 1396.9799999999996,
+    "max": 1794,
+    "truncated": 0
+  },
+  "n_train": 5282,
+  "n_val": 220,
+  "train_runtime_s": 4764.5008,
+  "train_loss": 0.8529085207634722,
+  "eval_loss": [
+    0.8190333247184753,
+    0.7943207025527954
+  ],
+  "steps": 1322,
+  "seconds_per_step": 3.6,
+  "peak_gpu_gb": 29.6
+}

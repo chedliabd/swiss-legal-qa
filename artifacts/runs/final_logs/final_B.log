@@ -1,0 +1,18 @@
+315 test cases | pipelines ['raft'] | retrieval dense | model swiss-ai/Apertus-8B-Instruct-2509
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] CUDA-fused xIELU not available (No module named 'xielu') – falling back to a Python version.
+For CUDA xIELU (experimental), `pip install git+https://github.com/nickjbrowning/XIELU`
+Loading weights:   0%|          | 0/451 [00:00<?, ?it/s]Loading weights:   0%|          | 2/451 [00:00<00:39, 11.42it/s]Loading weights:   6%|▌         | 27/451 [00:00<00:03, 117.75it/s]Loading weights:  11%|█▏        | 51/451 [00:00<00:02, 164.32it/s]Loading weights:  18%|█▊        | 80/451 [00:00<00:01, 204.44it/s]Loading weights:  24%|██▎       | 107/451 [00:00<00:01, 220.32it/s]Loading weights:  30%|███       | 136/451 [00:00<00:01, 237.92it/s]Loading weights:  36%|███▋      | 164/451 [00:00<00:01, 247.82it/s]Loading weights:  43%|████▎     | 192/451 [00:00<00:01, 253.30it/s]Loading weights:  49%|████▉     | 220/451 [00:01<00:00, 258.17it/s]Loading weights:  55%|█████▌    | 249/451 [00:01<00:00, 267.57it/s]Loading weights:  61%|██████▏   | 277/451 [00:01<00:00, 270.97it/s]Loading weights:  68%|██████▊   | 305/451 [00:01<00:00, 272.89it/s]Loading weights:  74%|███████▍  | 333/451 [00:01<00:00, 271.19it/s]Loading weights:  80%|████████  | 362/451 [00:01<00:00, 276.42it/s]Loading weights:  86%|████████▋ | 390/451 [00:01<00:00, 268.89it/s]Loading weights:  92%|█████████▏| 417/451 [00:01<00:00, 268.11it/s]Loading weights: 100%|█████████▉| 449/451 [00:01<00:00, 281.08it/s]Loading weights: 100%|██████████| 451/451 [00:01<00:00, 245.86it/s]
+[raft] 0 already done, 315 to generate
+[raft] 32/315  (275s)
+[raft] 64/315  (482s)
+[raft] 96/315  (603s)
+[raft] 128/315  (783s)
+[raft] 160/315  (968s)
+[raft] 192/315  (1092s)
+[raft] 224/315  (1223s)
+[raft] 256/315  (1501s)
+[raft] 288/315  (1635s)
+[raft] 315/315  (1761s)
+
+done. score with: python scripts/score_runs.py --split test --final

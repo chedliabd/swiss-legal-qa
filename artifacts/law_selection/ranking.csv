@@ -1,0 +1,41 @@
+rank,sr,abbr_fr/de/it,title,train_decisions,train_share_%,validation_decisions,validation_share_%,test_decisions,test_share_%
+1,173.110,LTF/BGG/LTF,Bundesgesetz über das Bundesgericht,53749,56.4,12306,86.0,27135,85.7
+2,101,Cst/BV/Cost,Bundesverfassung der Schweizerischen Eidgenossenschaft,16383,17.2,2490,17.4,5909,18.7
+3,210,CC/ZGB/CC,Schweizerisches Zivilgesetzbuch,9632,10.1,1416,9.9,2991,9.4
+4,311.0,CP/StGB/CP,Schweizerisches Strafgesetzbuch,8603,9.0,1526,10.7,3781,11.9
+5,220,CO/OR/CO,Bundesgesetz betreffend die Ergänzung des Schweizerischen Zivilgesetzb,8420,8.8,1223,8.5,2675,8.4
+6,830.1,LPGA/ATSG/LPGA,Bundesgesetz über den Allgemeinen Teil des Sozialversicherungsrechts,8286,8.7,1196,8.4,2605,8.2
+7,831.20,LAI/IVG/LAI,Bundesgesetz über die Invalidenversicherung,6873,7.2,532,3.7,1181,3.7
+8,312.0,CPP/StPO/CPP,Schweizerische Strafprozessordnung,4986,5.2,1905,13.3,4650,14.7
+9,272,CPC/ZPO/CPC,Schweizerische Zivilprozessordnung,4803,5.0,1341,9.4,2882,9.1
+10,281.1,LP/SchKG/LEF,Bundesgesetz über Schuldbetreibung und Konkurs,4121,4.3,520,3.6,1229,3.9
+11,832.20,LAA/UVG/LAINF,Bundesgesetz über die Unfallversicherung,3254,3.4,234,1.6,634,2.0
+12,172.021,PA/VwVG/PA,Bundesgesetz über das Verwaltungsverfahren,3011,3.2,228,1.6,496,1.6
+13,831.201,RAI/IVV/OAI,Verordnung über die Invalidenversicherung,2958,3.1,254,1.8,590,1.9
+14,273,PCF/BZP/PC,Bundesgesetz über den Bundeszivilprozess,2619,2.7,539,3.8,1081,3.4
+15,831.10,LAVS/AHVG/LAVS,Bundesgesetz über die Alters- und Hinterlassenenversicherung,2510,2.6,142,1.0,306,1.0
+16,837.0,LACI/AVIG/LADI,Bundesgesetz über die obligatorische Arbeitslosenversicherung und die ,2301,2.4,115,0.8,329,1.0
+17,832.202,OLAA/UVV/OAINF,Verordnung über die Unfallversicherung,1618,1.7,115,0.8,268,0.8
+18,741.01,LCR/SVG/LCStr,Strassenverkehrsgesetz,1545,1.6,262,1.8,475,1.5
+19,831.101,RAVS/AHVV/OAVS,Verordnung über die Alters- und Hinterlassenenversicherung,1346,1.4,79,0.6,164,0.5
+20,642.11,LIFD/DBG/LIFD,Bundesgesetz über die direkte Bundessteuer,1344,1.4,259,1.8,567,1.8
+21,832.10,LAMal/KVG/LAMal,Bundesgesetz über die Krankenversicherung,1263,1.3,107,0.7,185,0.6
+22,291,LDIP/IPRG/LDIP,Bundesgesetz über das Internationale Privatrecht,1103,1.2,157,1.1,297,0.9
+23,837.02,OACI/AVIV/OADI,Verordnung über die obligatorische Arbeitslosenversicherung und die In,1084,1.1,43,0.3,153,0.5
+24,351.1,EIMP/IRSG/AIMP,Bundesgesetz über internationale Rechtshilfe in Strafsachen,983,1.0,65,0.5,161,0.5
+25,312.5,LAVI/OHG/LAV,Bundesgesetz über die Hilfe an Opfer von Straftaten,748,0.8,20,0.1,40,0.1
+26,812.121,LStup/BetmG/LStup,Bundesgesetz über die Betäubungsmittel und die psychotropen Stoffe,544,0.6,87,0.6,245,0.8
+27,831.30,LPC/ELG/LPC,"Bundesgesetz über Ergänzungsleistungen zur Alters-, Hinterlassenen- un",518,0.5,11,0.1,22,0.1
+28,832.102,OAMal/KVV/OAMal,Verordnung über die Krankenversicherung,453,0.5,56,0.4,100,0.3
+29,814.01,LPE/USG/LPAmb,Bundesgesetz über den Umweltschutz,447,0.5,58,0.4,167,0.5
+30,221.229.1,LCA/VVG/LCA,Bundesgesetz über den Versicherungsvertrag,416,0.4,48,0.3,89,0.3
+31,831.40,LPP/BVG/LPP,"Bundesgesetz über die berufliche Alters-, Hinterlassenen- und Invalide",398,0.4,36,0.3,70,0.2
+32,351.11,OEIMP/IRSV/OAIMP,Verordnung über internationale Rechtshilfe in Strafsachen,371,0.4,5,0.0,10,0.0
+33,642.14,LHID/StHG/LAID,Bundesgesetz über die Harmonisierung der direkten Steuern der Kantone ,334,0.4,66,0.5,179,0.6
+34,700.1,OAT/RPV/OPT,Raumplanungsverordnung,276,0.3,59,0.4,144,0.5
+35,142.31,LAsi/AsylG/LAsi,Asylgesetz,275,0.3,25,0.2,78,0.2
+36,451,LPN/NHG/LPN,Bundesgesetz über den Natur- und Heimatschutz,260,0.3,35,0.2,88,0.3
+37,641.20,LTVA/MWSTG/LIVA,Bundesgesetz über die Mehrwertsteuer,256,0.3,36,0.3,78,0.2
+38,0.275.12,CL/LugÜ/CLug,Übereinkommen über die gerichtliche Zuständigkeit und die Anerkennung ,243,0.3,29,0.2,69,0.2
+39,832.112.31,OPAS/KLV/OPre,Verordnung des EDI über Leistungen in der obligatorischen Krankenpfleg,243,0.3,31,0.2,58,0.2
+40,241,LCD/UWG/LCSl,Bundesgesetz gegen den unlauteren Wettbewerb,240,0.3,24,0.2,64,0.2

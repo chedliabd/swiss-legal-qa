@@ -1,0 +1,159 @@
+315 test cases | pipelines ['baseline', 'rag', 'ft', 'ft_rag'] | retrieval dense | model swiss-ai/Apertus-8B-Instruct-2509
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] CUDA-fused xIELU not available (No module named 'xielu') – falling back to a Python version.
+For CUDA xIELU (experimental), `pip install git+https://github.com/nickjbrowning/XIELU`
+Loading weights:   0%|          | 0/451 [00:00<?, ?it/s]Loading weights:   0%|          | 2/451 [00:00<00:38, 11.58it/s]Loading weights:   6%|▌         | 27/451 [00:00<00:03, 118.20it/s]Loading weights:  11%|█▏        | 51/451 [00:00<00:02, 164.28it/s]Loading weights:  18%|█▊        | 80/451 [00:00<00:01, 202.94it/s]Loading weights:  24%|██▍       | 108/451 [00:00<00:01, 221.89it/s]Loading weights:  30%|███       | 136/451 [00:00<00:01, 233.98it/s]Loading weights:  36%|███▌      | 163/451 [00:00<00:01, 238.58it/s]Loading weights:  43%|████▎     | 192/451 [00:00<00:01, 248.61it/s]Loading weights:  49%|████▉     | 220/451 [00:01<00:00, 254.07it/s]Loading weights:  55%|█████▍    | 247/451 [00:01<00:00, 254.00it/s]Loading weights:  61%|██████    | 275/451 [00:01<00:00, 256.60it/s]Loading weights:  67%|██████▋   | 302/451 [00:01<00:00, 255.62it/s]Loading weights:  73%|███████▎  | 331/451 [00:01<00:00, 260.72it/s]Loading weights:  80%|███████▉  | 360/451 [00:01<00:00, 263.70it/s]Loading weights:  86%|████████▌ | 388/451 [00:01<00:00, 255.75it/s]Loading weights:  92%|█████████▏| 416/451 [00:01<00:00, 258.19it/s]Loading weights:  99%|█████████▉| 447/451 [00:01<00:00, 270.88it/s]Loading weights: 100%|██████████| 451/451 [00:01<00:00, 238.81it/s]
+[baseline] 0 already done, 315 to generate
+[baseline] 32/315  (173s)
+[baseline] 64/315  (337s)
+[baseline] 96/315  (507s)
+[baseline] 128/315  (675s)
+[baseline] 160/315  (845s)
+[baseline] 192/315  (1010s)
+[baseline] 224/315  (1177s)
+[baseline] 256/315  (1347s)
+[baseline] 288/315  (1518s)
+[baseline] 315/315  (1681s)
+[rag] 0 already done, 315 to generate
+Traceback (most recent call last):
+  File "/workspace/swiss-legal-qa/scripts/run_pipelines.py", line 70, in <module>
+    main()
+  File "/workspace/swiss-legal-qa/scripts/run_pipelines.py", line 65, in main
+    run_pipeline(n, cases, model, tok, out / f"{n}__{a.split}.jsonl", retrieved, a.batch, a.max_new_tokens)
+  File "/workspace/swiss-legal-qa/src/swiss_legal_qa/evaluation/generation.py", line 122, in run_pipeline
+    res = generate(model, tok, msgs, max_new_tokens, batch_size, use_adapter=USES_ADAPTER[name])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/swiss-legal-qa/src/swiss_legal_qa/evaluation/generation.py", line 77, in generate
+    gen = model.generate(input_ids=input_ids.to(model.device), attention_mask=attn.to(model.device),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/peft/peft_model.py", line 2559, in generate
+    outputs = self.base_model.generate(*args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/generation/utils.py", line 3008, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/generation/utils.py", line 3208, in _sample
+    outputs = self._prefill(
+              ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/generation/utils.py", line 4333, in _prefill
+    return self(**model_inputs, return_dict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1040, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/apertus/modeling_apertus.py", line 453, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1186, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py", line 361, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/apertus/modeling_apertus.py", line 388, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/apertus/modeling_apertus.py", line 307, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/apertus/modeling_apertus.py", line 56, in forward
+    return self.down_proj(self.act_fn(self.up_proj(x)))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/activations.py", line 321, in forward
+    return self._xielu_python(input)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/activations.py", line 287, in _xielu_python
+    (torch.expm1(torch.min(x, self.eps)) - x) * alpha_n + self.beta * x,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.16 GiB. GPU 0 has a total capacity of 79.25 GiB of which 2.06 GiB is free. Including non-PyTorch memory, this process has 42.39 GiB memory in use. Process 1184 has 34.78 GiB memory in use. Of the allocated memory 35.97 GiB is allocated by PyTorch, and 5.92 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[transformers] CUDA-fused xIELU not available (No module named 'xielu') – falling back to a Python version.
+For CUDA xIELU (experimental), `pip install git+https://github.com/nickjbrowning/XIELU`
+315 test cases | pipelines ['baseline', 'rag', 'ft', 'ft_rag'] | retrieval dense | model swiss-ai/Apertus-8B-Instruct-2509
+Loading weights:   0%|          | 0/451 [00:00<?, ?it/s]Loading weights:   0%|          | 1/451 [00:00<01:16,  5.92it/s]Loading weights:   6%|▌         | 27/451 [00:00<00:03, 121.44it/s]Loading weights:  12%|█▏        | 54/451 [00:00<00:02, 179.60it/s]Loading weights:  18%|█▊        | 80/451 [00:00<00:01, 204.85it/s]Loading weights:  24%|██▍       | 108/451 [00:00<00:01, 226.69it/s]Loading weights:  30%|██▉       | 135/451 [00:00<00:01, 237.47it/s]Loading weights:  36%|███▋      | 164/451 [00:00<00:01, 250.17it/s]Loading weights:  42%|████▏     | 190/451 [00:00<00:01, 251.98it/s]Loading weights:  49%|████▉     | 220/451 [00:00<00:00, 263.89it/s]Loading weights:  55%|█████▍    | 247/451 [00:01<00:00, 263.23it/s]Loading weights:  61%|██████    | 276/451 [00:01<00:00, 269.21it/s]Loading weights:  67%|██████▋   | 304/451 [00:01<00:00, 268.39it/s]Loading weights:  73%|███████▎  | 331/451 [00:01<00:00, 265.96it/s]Loading weights:  80%|███████▉  | 359/451 [00:01<00:00, 266.23it/s]Loading weights:  86%|████████▌ | 388/451 [00:01<00:00, 261.01it/s]Loading weights:  92%|█████████▏| 416/451 [00:01<00:00, 263.18it/s]Loading weights:  99%|█████████▉| 447/451 [00:01<00:00, 274.72it/s]Loading weights: 100%|██████████| 451/451 [00:01<00:00, 244.97it/s]
+[baseline] 315 already done, 0 to generate
+[rag] 0 already done, 315 to generate
+[rag] 32/315  (114s)
+[rag] 64/315  (213s)
+[rag] 96/315  (314s)
+[rag] 128/315  (416s)
+[rag] 160/315  (517s)
+[rag] 192/315  (615s)
+[rag] 224/315  (718s)
+[rag] 256/315  (841s)
+[rag] 288/315  (958s)
+[rag] 315/315  (1064s)
+[ft] 0 already done, 315 to generate
+[ft] 32/315  (87s)
+[ft] 64/315  (208s)
+[ft] 96/315  (256s)
+[ft] 128/315  (343s)
+[ft] 160/315  (391s)
+[ft] 192/315  (478s)
+[ft] 224/315  (557s)
+[ft] 256/315  (610s)
+[ft] 288/315  (660s)
+[ft] 315/315  (743s)
+[ft_rag] 0 already done, 315 to generate
+[ft_rag] 32/315  (102s)
+[ft_rag] 64/315  (181s)
+[ft_rag] 96/315  (301s)
+[ft_rag] 128/315  (396s)
+[ft_rag] 160/315  (459s)
+[ft_rag] 192/315  (522s)
+[ft_rag] 224/315  (607s)
+[ft_rag] 256/315  (677s)
+[ft_rag] 288/315  (746s)
+[ft_rag] 315/315  (809s)
+
+done. score with: python scripts/score_runs.py --split test --final

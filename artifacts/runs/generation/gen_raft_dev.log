@@ -1,0 +1,18 @@
+[transformers] CUDA-fused xIELU not available (No module named 'xielu') – falling back to a Python version.
+For CUDA xIELU (experimental), `pip install git+https://github.com/nickjbrowning/XIELU`
+315 dev cases | pipelines ['raft'] | retrieval dense | model swiss-ai/Apertus-8B-Instruct-2509
+Loading weights:   0%|          | 0/451 [00:00<?, ?it/s]Loading weights:   0%|          | 2/451 [00:00<00:28, 15.69it/s]Loading weights:   8%|▊         | 37/451 [00:00<00:02, 188.25it/s]Loading weights:  18%|█▊        | 80/451 [00:00<00:01, 276.82it/s]Loading weights:  27%|██▋       | 121/451 [00:00<00:01, 313.44it/s]Loading weights:  36%|███▌      | 162/451 [00:00<00:00, 328.52it/s]Loading weights:  43%|████▎     | 196/451 [00:00<00:00, 325.53it/s]Loading weights:  52%|█████▏    | 234/451 [00:00<00:00, 336.24it/s]Loading weights:  61%|██████    | 273/451 [00:00<00:00, 343.46it/s]Loading weights:  71%|███████   | 318/451 [00:01<00:00, 362.68it/s]Loading weights:  80%|███████▉  | 360/451 [00:01<00:00, 366.51it/s]Loading weights:  88%|████████▊ | 397/451 [00:01<00:00, 363.59it/s]Loading weights:  96%|█████████▌| 434/451 [00:01<00:00, 357.77it/s]Loading weights: 100%|██████████| 451/451 [00:01<00:00, 330.03it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[raft] 0 already done, 315 to generate
+[raft] 32/315  (67s)
+[raft] 64/315  (119s)
+[raft] 96/315  (185s)
+[raft] 128/315  (252s)
+[raft] 160/315  (310s)
+[raft] 192/315  (379s)
+[raft] 224/315  (442s)
+[raft] 256/315  (506s)
+[raft] 288/315  (564s)
+[raft] 315/315  (622s)
+
+done. score with: python scripts/score_runs.py --split dev

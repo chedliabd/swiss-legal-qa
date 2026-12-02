@@ -1,0 +1,51 @@
+nohup: ignoring input
+315 dev cases | pipelines ['baseline', 'rag', 'ft', 'ft_rag'] | retrieval dense | model swiss-ai/Apertus-8B-Instruct-2509
+[transformers] CUDA-fused xIELU not available (No module named 'xielu') – falling back to a Python version.
+For CUDA xIELU (experimental), `pip install git+https://github.com/nickjbrowning/XIELU`
+Loading weights:   0%|          | 0/451 [00:00<?, ?it/s]Loading weights:   0%|          | 1/451 [00:00<00:58,  7.68it/s]Loading weights:   8%|▊         | 37/451 [00:00<00:02, 185.16it/s]Loading weights:  18%|█▊        | 80/451 [00:00<00:01, 272.72it/s]Loading weights:  27%|██▋       | 122/451 [00:00<00:01, 313.12it/s]Loading weights:  36%|███▋      | 164/451 [00:00<00:00, 338.99it/s]Loading weights:  46%|████▌     | 206/451 [00:00<00:00, 356.79it/s]Loading weights:  55%|█████▍    | 247/451 [00:00<00:00, 363.20it/s]Loading weights:  64%|██████▍   | 288/451 [00:00<00:00, 368.14it/s]Loading weights:  73%|███████▎  | 331/451 [00:01<00:00, 374.04it/s]Loading weights:  82%|████████▏ | 369/451 [00:01<00:00, 374.82it/s]Loading weights:  90%|█████████ | 407/451 [00:01<00:00, 324.98it/s]Loading weights:  98%|█████████▊| 442/451 [00:01<00:00, 319.78it/s]Loading weights: 100%|██████████| 451/451 [00:01<00:00, 322.72it/s]
+[baseline] 8 already done, 307 to generate
+[baseline] 32/307  (45s)
+[baseline] 64/307  (91s)
+[baseline] 96/307  (136s)
+[baseline] 128/307  (181s)
+[baseline] 160/307  (227s)
+[baseline] 192/307  (272s)
+[baseline] 224/307  (317s)
+[baseline] 256/307  (362s)
+[baseline] 288/307  (407s)
+[baseline] 307/307  (452s)
+[rag] 8 already done, 307 to generate
+[rag] 32/307  (64s)
+[rag] 64/307  (139s)
+[rag] 96/307  (195s)
+[rag] 128/307  (250s)
+[rag] 160/307  (307s)
+[rag] 192/307  (375s)
+[rag] 224/307  (440s)
+[rag] 256/307  (502s)
+[rag] 288/307  (558s)
+[rag] 307/307  (613s)
+[ft] 8 already done, 307 to generate
+[ft] 32/307  (55s)
+[ft] 64/307  (110s)
+[ft] 96/307  (171s)
+[ft] 128/307  (229s)
+[ft] 160/307  (279s)
+[ft] 192/307  (342s)
+[ft] 224/307  (398s)
+[ft] 256/307  (455s)
+[ft] 288/307  (504s)
+[ft] 307/307  (548s)
+[ft_rag] 8 already done, 307 to generate
+[ft_rag] 32/307  (76s)
+[ft_rag] 64/307  (158s)
+[ft_rag] 96/307  (230s)
+[ft_rag] 128/307  (291s)
+[ft_rag] 160/307  (356s)
+[ft_rag] 192/307  (431s)
+[ft_rag] 224/307  (497s)
+[ft_rag] 256/307  (570s)
+[ft_rag] 288/307  (641s)
+[ft_rag] 307/307  (698s)
+
+done. score with: python scripts/score_runs.py --split dev

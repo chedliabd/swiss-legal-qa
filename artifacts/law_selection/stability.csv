@@ -1,0 +1,6 @@
+ranking computed on,overlap,chosen but not in this top,in this top but not chosen
+"train, all years (used)",20/20,-,-
+"train, 2007 or later",19/20,RAVS,291
+validation (2016-17),19/20,RAVS,291
+test (2018-22),18/20,"OLAA, RAVS","142.20, 291"
+train + validation + test,20/20,-,-

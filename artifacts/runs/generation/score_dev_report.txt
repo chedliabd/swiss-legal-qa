@@ -1,0 +1,65 @@
+
+=== dev: all cases ===
+pipeline   n            precision               recall                   f1  hall_micro  any_hall  cites_any  unverifiable/answer  hit_limit  in_context
+baseline 315 0.038 [0.024, 0.055] 0.057 [0.040, 0.077] 0.038 [0.026, 0.052]       0.061     0.067      0.590                0.051      0.508         NaN
+      ft 315 0.198 [0.162, 0.235] 0.173 [0.143, 0.204] 0.169 [0.141, 0.200]       0.006     0.010      0.841                0.187      0.025         NaN
+  ft_rag 315 0.183 [0.150, 0.217] 0.171 [0.140, 0.201] 0.163 [0.133, 0.192]       0.005     0.013      0.841                0.146      0.038       0.091
+     rag 315 0.072 [0.050, 0.098] 0.054 [0.035, 0.075] 0.053 [0.036, 0.071]       0.055     0.086      0.876                0.006      0.314       0.843
+
+=== by language ===
+pipeline language   n            precision               recall                   f1  hall_micro  any_hall  cites_any  unverifiable/answer  hit_limit  in_context
+baseline       de 105 0.031 [0.013, 0.050] 0.065 [0.027, 0.104] 0.038 [0.017, 0.060]       0.027     0.067      0.629                0.076      0.467         NaN
+baseline       fr 105 0.039 [0.013, 0.070] 0.059 [0.022, 0.103] 0.039 [0.015, 0.068]       0.016     0.029      0.467                0.057      0.410         NaN
+baseline       it 105 0.045 [0.019, 0.078] 0.047 [0.025, 0.073] 0.038 [0.019, 0.061]       0.108     0.105      0.676                0.019      0.648         NaN
+      ft       de 105 0.163 [0.110, 0.220] 0.147 [0.102, 0.195] 0.137 [0.096, 0.182]       0.004     0.010      0.838                0.133      0.029         NaN
+      ft       fr 105 0.181 [0.122, 0.243] 0.174 [0.123, 0.231] 0.169 [0.117, 0.226]       0.013     0.019      0.810                0.019      0.029         NaN
+      ft       it 105 0.249 [0.184, 0.318] 0.196 [0.141, 0.258] 0.201 [0.148, 0.260]       0.000     0.000      0.876                0.410      0.019         NaN
+  ft_rag       de 105 0.152 [0.099, 0.207] 0.132 [0.087, 0.177] 0.131 [0.086, 0.175]       0.011     0.029      0.867                0.105      0.038       0.123
+  ft_rag       fr 105 0.179 [0.125, 0.239] 0.196 [0.141, 0.258] 0.171 [0.123, 0.225]       0.000     0.000      0.810                0.000      0.019       0.105
+  ft_rag       it 105 0.218 [0.155, 0.283] 0.183 [0.131, 0.240] 0.186 [0.133, 0.240]       0.004     0.010      0.848                0.333      0.057       0.042
+     rag       de 105 0.092 [0.046, 0.141] 0.052 [0.024, 0.083] 0.060 [0.030, 0.092]       0.041     0.067      0.933                0.000      0.333       0.855
+     rag       fr 105 0.072 [0.035, 0.115] 0.091 [0.045, 0.143] 0.072 [0.037, 0.112]       0.049     0.076      0.895                0.010      0.324       0.828
+     rag       it 105 0.053 [0.019, 0.092] 0.019 [0.007, 0.035] 0.026 [0.010, 0.044]       0.077     0.114      0.800                0.010      0.286       0.849
+
+=== by law family (corpus F1 and hallucination) ===
+           stratum pipeline  n                   f1  hall_micro  any_hall
+    administrative baseline 45 0.017 [0.000, 0.044]       0.039     0.022
+    administrative       ft 45 0.175 [0.091, 0.271]       0.000     0.000
+    administrative   ft_rag 45 0.137 [0.065, 0.218]       0.012     0.022
+    administrative      rag 45 0.004 [0.000, 0.013]       0.051     0.067
+   civil_procedure baseline 45 0.035 [0.003, 0.075]       0.031     0.044
+   civil_procedure       ft 45 0.196 [0.129, 0.269]       0.007     0.022
+   civil_procedure   ft_rag 45 0.151 [0.086, 0.220]       0.000     0.000
+   civil_procedure      rag 45 0.046 [0.006, 0.098]       0.012     0.022
+          criminal baseline 45 0.076 [0.029, 0.133]       0.082     0.089
+          criminal       ft 45 0.115 [0.050, 0.194]       0.000     0.000
+          criminal   ft_rag 45 0.135 [0.061, 0.220]       0.009     0.022
+          criminal      rag 45 0.104 [0.041, 0.188]       0.126     0.200
+criminal_procedure baseline 45 0.016 [0.003, 0.034]       0.121     0.067
+criminal_procedure       ft 45 0.099 [0.050, 0.156]       0.000     0.000
+criminal_procedure   ft_rag 45 0.114 [0.058, 0.180]       0.000     0.000
+criminal_procedure      rag 45 0.039 [0.009, 0.074]       0.013     0.022
+     cross_cutting baseline 45 0.017 [0.000, 0.038]       0.056     0.067
+     cross_cutting       ft 45 0.245 [0.149, 0.344]       0.020     0.022
+     cross_cutting   ft_rag 45 0.221 [0.136, 0.315]       0.000     0.000
+     cross_cutting      rag 45 0.022 [0.000, 0.050]       0.059     0.111
+           private baseline 45 0.044 [0.015, 0.082]       0.032     0.067
+           private       ft 45 0.136 [0.070, 0.209]       0.000     0.000
+           private   ft_rag 45 0.116 [0.062, 0.179]       0.009     0.022
+           private      rag 45 0.064 [0.022, 0.112]       0.069     0.089
+  social_insurance baseline 45 0.064 [0.021, 0.111]       0.040     0.111
+  social_insurance       ft 45 0.218 [0.139, 0.299]       0.007     0.022
+  social_insurance   ft_rag 45 0.263 [0.174, 0.361]       0.007     0.022
+  social_insurance      rag 45 0.089 [0.032, 0.159]       0.049     0.089
+
+=== paired difference with the zero-shot baseline: f1 ===
+pipeline metric       vs   n              difference  P(not better)
+      ft     f1 baseline 315 +0.131 [+0.100, +0.161]          0.000
+  ft_rag     f1 baseline 315 +0.124 [+0.095, +0.156]          0.000
+     rag     f1 baseline 315 +0.014 [-0.002, +0.031]          0.045
+
+=== paired difference with the zero-shot baseline: any_hall ===
+pipeline   metric       vs   n              difference  P(not better)
+      ft any_hall baseline 315 -0.057 [-0.089, -0.029]          1.000
+  ft_rag any_hall baseline 315 -0.054 [-0.086, -0.025]          1.000
+     rag any_hall baseline 315 +0.019 [-0.022, +0.060]          0.215

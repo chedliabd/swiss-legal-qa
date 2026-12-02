@@ -1,0 +1,485 @@
+{
+ "source": "https://fedlex.data.admin.ch (Akoma Ntoso XML, consolidation in force on the download date)",
+ "files": {
+  "RS-101-03032024-DE.xml": {
+   "sr": "101",
+   "language": "de",
+   "consolidation": "2024-03-03",
+   "bytes": 536822,
+   "sha256": "573c1a869c9f327f247f0f45b8bed10f5babb17c8228a306a0ee87f6b3929c8b",
+   "downloaded": "2026-11-29"
+  },
+  "RS-101-03032024-FR.xml": {
+   "sr": "101",
+   "language": "fr",
+   "consolidation": "2024-03-03",
+   "bytes": 572193,
+   "sha256": "751cb139466e7ef91474545ef094a6cb55984c7d3180b180c6a89fbc02009773",
+   "downloaded": "2026-11-29"
+  },
+  "RS-101-03032024-IT.xml": {
+   "sr": "101",
+   "language": "it",
+   "consolidation": "2024-03-03",
+   "bytes": 555049,
+   "sha256": "a7442daac5098a847d17422736b4ba9784c8f1f5a06138bc4d7af57f044a5620",
+   "downloaded": "2026-11-29"
+  },
+  "RS-172.021-01072022-DE.xml": {
+   "sr": "172.021",
+   "language": "de",
+   "consolidation": "2022-07-01",
+   "bytes": 170806,
+   "sha256": "d8cd2e21deafd15414329ef564a685b630f4d18aef5488149ef459e61018e687",
+   "downloaded": "2026-11-29"
+  },
+  "RS-172.021-01072022-FR.xml": {
+   "sr": "172.021",
+   "language": "fr",
+   "consolidation": "2022-07-01",
+   "bytes": 179765,
+   "sha256": "d90638cec2dd5a25363e1323e7411a2daa401859941faf4b78b1376cb2117c95",
+   "downloaded": "2026-11-29"
+  },
+  "RS-172.021-01072022-IT.xml": {
+   "sr": "172.021",
+   "language": "it",
+   "consolidation": "2022-07-01",
+   "bytes": 169306,
+   "sha256": "01fe669eb409a7ae2caaa98bf194d5f292fed06491f463107588becb545ee48f",
+   "downloaded": "2026-11-29"
+  },
+  "RS-173.110-01042026-DE.xml": {
+   "sr": "173.110",
+   "language": "de",
+   "consolidation": "2026-04-01",
+   "bytes": 230410,
+   "sha256": "86ebcdeaa19de6c733287bebcea559ecce2c9338ed391567a221043b674487d9",
+   "downloaded": "2026-11-29"
+  },
+  "RS-173.110-01042026-FR.xml": {
+   "sr": "173.110",
+   "language": "fr",
+   "consolidation": "2026-04-01",
+   "bytes": 238757,
+   "sha256": "174fd6105b419ad8daa76da40a549989d8ea29c616018457669853cd4520541e",
+   "downloaded": "2026-11-29"
+  },
+  "RS-173.110-01042026-IT.xml": {
+   "sr": "173.110",
+   "language": "it",
+   "consolidation": "2026-04-01",
+   "bytes": 229643,
+   "sha256": "077d86fd4554fc9f01fab5b4e214c26b672a6da73fbdacf67e80d77fa41acb65",
+   "downloaded": "2026-11-29"
+  },
+  "RS-210-01072026-DE.xml": {
+   "sr": "210",
+   "language": "de",
+   "consolidation": "2026-07-01",
+   "bytes": 1564357,
+   "sha256": "d0fe55605574de9403685c13836afb0db4212a4b88deb458cf2fe798c45bb694",
+   "downloaded": "2026-11-29"
+  },
+  "RS-210-01072026-FR.xml": {
+   "sr": "210",
+   "language": "fr",
+   "consolidation": "2026-07-01",
+   "bytes": 1624637,
+   "sha256": "ccd18b17071d37d75bcb84c861c2c0cae8c4c0904495ba0ec7a3883710461d84",
+   "downloaded": "2026-11-29"
+  },
+  "RS-210-01072026-IT.xml": {
+   "sr": "210",
+   "language": "it",
+   "consolidation": "2026-07-01",
+   "bytes": 1543918,
+   "sha256": "f34656b5e39d85d0cfc96a7ccde4b4b8916122284c7ac9b60ef42bb555eabdc7",
+   "downloaded": "2026-11-29"
+  },
+  "RS-220-01102026-DE.xml": {
+   "sr": "220",
+   "language": "de",
+   "consolidation": "2026-10-01",
+   "bytes": 2232437,
+   "sha256": "b5aab27bc6d2e5a569e84b23b5396d3507ce6dc665270f1c48ffb86d1ec12d94",
+   "downloaded": "2026-11-29"
+  },
+  "RS-220-01102026-FR.xml": {
+   "sr": "220",
+   "language": "fr",
+   "consolidation": "2026-10-01",
+   "bytes": 2318427,
+   "sha256": "5bef56ec97c7623bfa555dc45847e1888b79903808d009685aa77ee98cab0d0f",
+   "downloaded": "2026-11-29"
+  },
+  "RS-220-01102026-IT.xml": {
+   "sr": "220",
+   "language": "it",
+   "consolidation": "2026-10-01",
+   "bytes": 2210595,
+   "sha256": "6ed78611cc9b6b7b8538b74d284910c7c34d9dc6488e740681c0a55c35e9bc2e",
+   "downloaded": "2026-11-29"
+  },
+  "RS-272-01072026-DE.xml": {
+   "sr": "272",
+   "language": "de",
+   "consolidation": "2026-07-01",
+   "bytes": 572482,
+   "sha256": "fe97ce8d73996ddeb6ee52bf5e4306797bfcddb24c265409b915f768b52b01f5",
+   "downloaded": "2026-11-29"
+  },
+  "RS-272-01072026-FR.xml": {
+   "sr": "272",
+   "language": "fr",
+   "consolidation": "2026-07-01",
+   "bytes": 599343,
+   "sha256": "bbab984bd1fdd6a40538ec22ebe173df5060b1bb35b3f5f8067068f0ae69d4e7",
+   "downloaded": "2026-11-29"
+  },
+  "RS-272-01072026-IT.xml": {
+   "sr": "272",
+   "language": "it",
+   "consolidation": "2026-07-01",
+   "bytes": 572729,
+   "sha256": "dba1032be54674afcd7ec9402ded35ef352cb2b036115fbbb47a4d6f04a533c6",
+   "downloaded": "2026-11-29"
+  },
+  "RS-273-01072023-DE.xml": {
+   "sr": "273",
+   "language": "de",
+   "consolidation": "2023-07-01",
+   "bytes": 101200,
+   "sha256": "4e4d326f3ed722133bf13916827e81351b00fd298b1dff3e220ea627a8ed34a3",
+   "downloaded": "2026-11-29"
+  },
+  "RS-273-01072023-FR.xml": {
+   "sr": "273",
+   "language": "fr",
+   "consolidation": "2023-07-01",
+   "bytes": 104520,
+   "sha256": "4413ed9190c7085f36eaa07cdb75bcecef38ecb4c063c0fefa919020dcee58dc",
+   "downloaded": "2026-11-29"
+  },
+  "RS-273-01072023-IT.xml": {
+   "sr": "273",
+   "language": "it",
+   "consolidation": "2023-07-01",
+   "bytes": 101806,
+   "sha256": "920a6dfd802b9de6d2cf63736d1cd551f7aef1c07dbc94bb4ab13989426607a9",
+   "downloaded": "2026-11-29"
+  },
+  "RS-281.1-01012026-DE.xml": {
+   "sr": "281.1",
+   "language": "de",
+   "consolidation": "2026-01-01",
+   "bytes": 647371,
+   "sha256": "cc7ef0971b4a63f66cffb656fb98b785a6a72fbc37ab6ac4dcfea178f68aaeb2",
+   "downloaded": "2026-11-29"
+  },
+  "RS-281.1-01012026-FR.xml": {
+   "sr": "281.1",
+   "language": "fr",
+   "consolidation": "2026-01-01",
+   "bytes": 687237,
+   "sha256": "d549d9568a1a5d627bd7365c699a6e22edb02cd8d97ee23c42773017eebe19eb",
+   "downloaded": "2026-11-29"
+  },
+  "RS-281.1-01012026-IT.xml": {
+   "sr": "281.1",
+   "language": "it",
+   "consolidation": "2026-01-01",
+   "bytes": 644715,
+   "sha256": "eb751485c06ab82507a9fd40e678d0f665f69f9f467d34f82c1dbf43ead3fd33",
+   "downloaded": "2026-11-29"
+  },
+  "RS-311.0-01112026-DE.xml": {
+   "sr": "311.0",
+   "language": "de",
+   "consolidation": "2026-11-01",
+   "bytes": 832828,
+   "sha256": "1bcc8bd6d5654c53d3392e922a9f8f657ecd12e44d17a3d14d686f17cd90010b",
+   "downloaded": "2026-11-29"
+  },
+  "RS-311.0-01112026-FR.xml": {
+   "sr": "311.0",
+   "language": "fr",
+   "consolidation": "2026-11-01",
+   "bytes": 916226,
+   "sha256": "d6b3a51e5609616d7ea8e3f0b15c833409cf1fb09278ded773a5d3e336eeb5aa",
+   "downloaded": "2026-11-29"
+  },
+  "RS-311.0-01112026-IT.xml": {
+   "sr": "311.0",
+   "language": "it",
+   "consolidation": "2026-11-01",
+   "bytes": 843277,
+   "sha256": "c98bcb8c403dab13528cbad99a2d8931c14ce19b3c33ae5a959befdae27599ef",
+   "downloaded": "2026-11-29"
+  },
+  "RS-312.0-01042025-DE.xml": {
+   "sr": "312.0",
+   "language": "de",
+   "consolidation": "2025-04-01",
+   "bytes": 741230,
+   "sha256": "2d6437c9f55c37064483abd7aaf65bc30963cbf2e37ed2f1fdbc7dc0116b815e",
+   "downloaded": "2026-11-29"
+  },
+  "RS-312.0-01042025-FR.xml": {
+   "sr": "312.0",
+   "language": "fr",
+   "consolidation": "2025-04-01",
+   "bytes": 780696,
+   "sha256": "303a5966d161e3b1c0bbac1c456fa658325544f5da249e17bb013f827e7510e7",
+   "downloaded": "2026-11-29"
+  },
+  "RS-312.0-01042025-IT.xml": {
+   "sr": "312.0",
+   "language": "it",
+   "consolidation": "2025-04-01",
+   "bytes": 740044,
+   "sha256": "0344840b0b1a922806055d81324d28438eb070911e0cea0705b065ec10064f4e",
+   "downloaded": "2026-11-29"
+  },
+  "RS-642.11-02092026-DE.xml": {
+   "sr": "642.11",
+   "language": "de",
+   "consolidation": "2026-09-02",
+   "bytes": 485482,
+   "sha256": "fa8b8259befc73a1e86d03622f523bf688200a99c0f02909cb4392acc0f1d971",
+   "downloaded": "2026-11-29"
+  },
+  "RS-642.11-02092026-FR.xml": {
+   "sr": "642.11",
+   "language": "fr",
+   "consolidation": "2026-09-02",
+   "bytes": 527983,
+   "sha256": "99077913edca04c8821f18631a52e6aaad1586232890e50a81b5618492087c1e",
+   "downloaded": "2026-11-29"
+  },
+  "RS-642.11-02092026-IT.xml": {
+   "sr": "642.11",
+   "language": "it",
+   "consolidation": "2026-09-02",
+   "bytes": 493560,
+   "sha256": "b47f7c731c22e53c18ba79ac2152d6f12e9f43ca2486283e3f815e9792e04a9e",
+   "downloaded": "2026-11-29"
+  },
+  "RS-741.01-01072026-DE.xml": {
+   "sr": "741.01",
+   "language": "de",
+   "consolidation": "2026-07-01",
+   "bytes": 397624,
+   "sha256": "cfac881d29ba5184941297bb95060875bb2f22d5d094c8232490a24bd44eb040",
+   "downloaded": "2026-11-29"
+  },
+  "RS-741.01-01072026-FR.xml": {
+   "sr": "741.01",
+   "language": "fr",
+   "consolidation": "2026-07-01",
+   "bytes": 440654,
+   "sha256": "2bee6ebdd8e2c576e4c440c856f67a95a429a47f3e1c31288fa2351f59ffd874",
+   "downloaded": "2026-11-29"
+  },
+  "RS-741.01-01072026-IT.xml": {
+   "sr": "741.01",
+   "language": "it",
+   "consolidation": "2026-07-01",
+   "bytes": 410625,
+   "sha256": "2491bc7462c389241250a847ee9a3b7aaed66106bb2a883bbbe7665027cb8da3",
+   "downloaded": "2026-11-29"
+  },
+  "RS-830.1-01012024-DE.xml": {
+   "sr": "830.1",
+   "language": "de",
+   "consolidation": "2024-01-01",
+   "bytes": 139093,
+   "sha256": "9c3f463d0403101f7c567b37b2fdf53c9f8889bb8a26a9629ef077592829288c",
+   "downloaded": "2026-11-29"
+  },
+  "RS-830.1-01012024-FR.xml": {
+   "sr": "830.1",
+   "language": "fr",
+   "consolidation": "2024-01-01",
+   "bytes": 147045,
+   "sha256": "1b175e84bf29c0a870a9c619d69f2f961fa0d2fbbc7c5c20b270c44d6064adb7",
+   "downloaded": "2026-11-29"
+  },
+  "RS-830.1-01012024-IT.xml": {
+   "sr": "830.1",
+   "language": "it",
+   "consolidation": "2024-01-01",
+   "bytes": 141665,
+   "sha256": "7cd8ac39d6a28b11bc2e36a29c77b144a62c7f83e53e62ccf165dac2aa574ddb",
+   "downloaded": "2026-11-29"
+  },
+  "RS-831.10-01012026-DE.xml": {
+   "sr": "831.10",
+   "language": "de",
+   "consolidation": "2026-01-01",
+   "bytes": 449309,
+   "sha256": "92acf599e5ad9b43b2e31e01527a907d2c763795e7d61e6e323593bf56ab415c",
+   "downloaded": "2026-11-29"
+  },
+  "RS-831.10-01012026-FR.xml": {
+   "sr": "831.10",
+   "language": "fr",
+   "consolidation": "2026-01-01",
+   "bytes": 495374,
+   "sha256": "07fa4738d43cd83c50e564927b290017288515ee426453b8a6752d4c70d54841",
+   "downloaded": "2026-11-29"
+  },
+  "RS-831.10-01012026-IT.xml": {
+   "sr": "831.10",
+   "language": "it",
+   "consolidation": "2026-01-01",
+   "bytes": 459394,
+   "sha256": "ae79c341ffaba49274a133654578541f84f81c861e3e30b0ae190af19031d39a",
+   "downloaded": "2026-11-29"
+  },
+  "RS-831.101-01012026-DE.xml": {
+   "sr": "831.101",
+   "language": "de",
+   "consolidation": "2026-01-01",
+   "bytes": 527941,
+   "sha256": "4292e7738a6dad29f757a8af733cd07f208e445262eec4c06ba5a2e0f179ce5b",
+   "downloaded": "2026-11-29"
+  },
+  "RS-831.101-01012026-FR.xml": {
+   "sr": "831.101",
+   "language": "fr",
+   "consolidation": "2026-01-01",
+   "bytes": 590840,
+   "sha256": "c3324bd05de2a065e3a6f7a5b784f19baca08f0f4e3378cc1b8925022858bde5",
+   "downloaded": "2026-11-29"
+  },
+  "RS-831.101-01012026-IT.xml": {
+   "sr": "831.101",
+   "language": "it",
+   "consolidation": "2026-01-01",
+   "bytes": 561480,
+   "sha256": "48466d4eb6998967f66701bbfeaef17761de181f725ad19a5e4d1cba972bb2b1",
+   "downloaded": "2026-11-29"
+  },
+  "RS-831.20-01012026-DE.xml": {
+   "sr": "831.20",
+   "language": "de",
+   "consolidation": "2026-01-01",
+   "bytes": 436440,
+   "sha256": "7a7643e5a42176cad041ad3bd1c20852d222f0bc4c962681ba33374647947451",
+   "downloaded": "2026-11-29"
+  },
+  "RS-831.20-01012026-FR.xml": {
+   "sr": "831.20",
+   "language": "fr",
+   "consolidation": "2026-01-01",
+   "bytes": 482899,
+   "sha256": "44407918a26a82bc43566a2e478207681b4d2b35445f126083621461eaba4ecb",
+   "downloaded": "2026-11-29"
+  },
+  "RS-831.20-01012026-IT.xml": {
+   "sr": "831.20",
+   "language": "it",
+   "consolidation": "2026-01-01",
+   "bytes": 464764,
+   "sha256": "62982b91e8374efe7ecffeee2a318431a05437afdf3526cc4d6e6c456d410e60",
+   "downloaded": "2026-11-29"
+  },
+  "RS-831.201-01062025-DE.xml": {
+   "sr": "831.201",
+   "language": "de",
+   "consolidation": "2025-06-01",
+   "bytes": 457962,
+   "sha256": "8703bb62541a6908faa5aee5b8ea184d64adb0bde583114b9fec749110efdb3f",
+   "downloaded": "2026-11-29"
+  },
+  "RS-831.201-01062025-FR.xml": {
+   "sr": "831.201",
+   "language": "fr",
+   "consolidation": "2025-06-01",
+   "bytes": 497213,
+   "sha256": "4b03e3573eab7ba2d24f27339491a95f6d9977bd66b93d2dc50e9299361ce8d5",
+   "downloaded": "2026-11-29"
+  },
+  "RS-831.201-01062025-IT.xml": {
+   "sr": "831.201",
+   "language": "it",
+   "consolidation": "2025-06-01",
+   "bytes": 468156,
+   "sha256": "8a8f59abc31814e4ceefbfcb6f5cbb2c6537d9abd8928dcbe84e1677105d514b",
+   "downloaded": "2026-11-29"
+  },
+  "RS-832.20-01012026-DE.xml": {
+   "sr": "832.20",
+   "language": "de",
+   "consolidation": "2026-01-01",
+   "bytes": 296475,
+   "sha256": "b7a794b65ff58d82d6e2113439048e0b4acc9ee27ca782e3aa5412c45090b167",
+   "downloaded": "2026-11-29"
+  },
+  "RS-832.20-01012026-FR.xml": {
+   "sr": "832.20",
+   "language": "fr",
+   "consolidation": "2026-01-01",
+   "bytes": 325104,
+   "sha256": "5b0e2b0a5436dfc82928da016c3b20e576a9f38b72fb1ac19ef001024bf51e5e",
+   "downloaded": "2026-11-29"
+  },
+  "RS-832.20-01012026-IT.xml": {
+   "sr": "832.20",
+   "language": "it",
+   "consolidation": "2026-01-01",
+   "bytes": 299309,
+   "sha256": "3b9d51b551d767048da05cf13a5cdd8775319fc64ad78b43f8fb35d38ffb39c8",
+   "downloaded": "2026-11-29"
+  },
+  "RS-832.202-01012026-DE.xml": {
+   "sr": "832.202",
+   "language": "de",
+   "consolidation": "2026-01-01",
+   "bytes": 304152,
+   "sha256": "f62af52638a2e4477ee35dcc3bf15ff9780782c95c238a1f95d6587eccae43e3",
+   "downloaded": "2026-11-29"
+  },
+  "RS-832.202-01012026-FR.xml": {
+   "sr": "832.202",
+   "language": "fr",
+   "consolidation": "2026-01-01",
+   "bytes": 330547,
+   "sha256": "af09d644476dfad6ac171fc5e19e08cb80755b694f05cf2b7c543aa20beec708",
+   "downloaded": "2026-11-29"
+  },
+  "RS-832.202-01012026-IT.xml": {
+   "sr": "832.202",
+   "language": "it",
+   "consolidation": "2026-01-01",
+   "bytes": 310667,
+   "sha256": "81e44ea92fa83f967746545e3a9bcf096acea693ff90941f621a44dfab4c176e",
+   "downloaded": "2026-11-29"
+  },
+  "RS-837.0-01012026-DE.xml": {
+   "sr": "837.0",
+   "language": "de",
+   "consolidation": "2026-01-01",
+   "bytes": 426684,
+   "sha256": "0e6df9120acc98d859ece90883a4d768ab98032efc93db41d1da718007bd0411",
+   "downloaded": "2026-11-29"
+  },
+  "RS-837.0-01012026-FR.xml": {
+   "sr": "837.0",
+   "language": "fr",
+   "consolidation": "2026-01-01",
+   "bytes": 470700,
+   "sha256": "518f3d7fe952f78f84a18abf3b5314f57b050e35f470e21fcce4cf1335e43a99",
+   "downloaded": "2026-11-29"
+  },
+  "RS-837.0-01012026-IT.xml": {
+   "sr": "837.0",
+   "language": "it",
+   "consolidation": "2026-01-01",
+   "bytes": 432005,
+   "sha256": "477267308d406176b0a78ef14a08ef830e74a48b8710e78d76dd4a0546eaa002",
+   "downloaded": "2026-11-29"
+  }
+ }
+}
