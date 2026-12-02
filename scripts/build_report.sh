@@ -1,15 +1,11 @@
 #!/usr/bin/env bash
-# docs/report.md -> docs/report.pdf (pandoc for the HTML, headless Chrome for the PDF). Run from anywhere.
+# docs/report.tex -> docs/report.pdf with a LaTeX engine (tectonic, xelatex or pdflatex, whichever is installed).
+# docs/report.md is a plain-text copy of the same report for reading on GitHub; the LaTeX file is the source of the PDF.
 set -euo pipefail
 cd "$(dirname "$0")/../docs"
-pandoc report.md -f markdown -t html5 --standalone --self-contained --resource-path=. -c report.css \
-  --metadata title="Swiss legal QA: project report" --metadata lang=en -V pagetitle="Swiss legal QA: project report" -o /tmp/swiss_report.html
-# the pandoc title block would repeat the h1: drop it
-python3 - <<'PY'
-import re
-p="/tmp/swiss_report.html"; s=open(p).read()
-s=re.sub(r'<header id="title-block-header">.*?</header>','',s,flags=re.S); open(p,"w").write(s)
-PY
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --no-pdf-header-footer \
-  --print-to-pdf="$PWD/report.pdf" "file:///tmp/swiss_report.html" 2>/dev/null
+if   command -v tectonic >/dev/null; then tectonic -X compile report.tex
+elif command -v xelatex  >/dev/null; then xelatex -interaction=nonstopmode report.tex >/dev/null && xelatex -interaction=nonstopmode report.tex >/dev/null
+elif command -v pdflatex >/dev/null; then pdflatex -interaction=nonstopmode report.tex >/dev/null && pdflatex -interaction=nonstopmode report.tex >/dev/null
+else echo "no LaTeX engine found: install tectonic (brew install tectonic) or MacTeX"; exit 1; fi
+rm -f report.aux report.log report.out
 echo "written docs/report.pdf"

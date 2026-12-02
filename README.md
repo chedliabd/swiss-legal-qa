@@ -23,7 +23,7 @@ them against the court's own gold citations (precision / recall / F1), and count
 > with an invented citation from 10.8% to 1.3% (0.3-0.6% with the other fine-tuned setups), but 86-90% of the correct citations of the fine-tuned
 > setups are the Federal Supreme Court Act boilerplate; on the 19 other laws no setup is distinguishable from zero-shot. RAG alone did not help
 > (retrieval is the bottleneck), and training with articles in the prompt did not make the model use them. The dev half agrees except for one small
-> RAG gain that did not replicate. Full write-up: [`docs/report.pdf`](docs/report.pdf) ([source](docs/report.md)); development details:
+> RAG gain that did not replicate. Full write-up: [`docs/report.pdf`](docs/report.pdf) ([LaTeX source](docs/report.tex), [plain-text copy](docs/report.md)); development details:
 > [`docs/dev_results.md`](docs/dev_results.md), [`docs/second_adapter.md`](docs/second_adapter.md).
 > [`docs/data_audit.md`](docs/data_audit.md) describes the first, four-law build; [`presentation/`](presentation) is the deck of that first
 > build and is out of date.
